@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andy Jenkinson | Sound & Teletext Artist</title>
+    <title>Andy Jenkinson | Composer, Sound Artist &amp; Instrument Designer</title>
+    <meta name="description" content="Andy Jenkinson explores computational sound, obsolete media and hybrid musical instruments through original ZX Spectrum and Game Boy Advance hardware, Eurorack, installations and performance.">
     <style>
         :root {
             --bg: #000000;
@@ -116,7 +117,36 @@
 
         .contact-info { display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 30px; }
 
-        @media (max-width: 768px) { .image-row { grid-template-columns: 1fr; } }
+        * { box-sizing: border-box; }
+        .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+        .grid > div, .project-grid > article { min-width: 0; }
+        .site-nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; font: .85rem var(--font-mono); }
+        .site-nav a { text-decoration: none; }
+        .site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; }
+        .intro { max-width: 76ch; font-size: 1.12rem; }
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+        .project-card { border: 1px solid var(--border); padding: 20px; }
+        .project-card h3 { margin: 0 0 10px; font-size: 1rem; letter-spacing: 1px; text-transform: none; }
+        .project-card p { margin: 0 0 12px; }
+        .project-card .eyebrow, .eyebrow { color: #aaa; font: .76rem var(--font-mono); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+        .callout { border-left: 2px solid #aaa; padding: 12px 18px; margin: 0 0 20px; background: #101010; }
+        .table-container { overflow-x: auto; max-width: 100%; margin: 24px 0; }
+        table { width: 100%; min-width: 590px; border-collapse: collapse; font-size: .92rem; }
+        th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); padding: 12px; }
+        th { font-family: var(--font-mono); background: #151515; }
+        .platform { color: #bbb; }
+        .project-name { font-family: var(--font-mono); }
+        .instagram-media { min-width: 0 !important; max-width: 100% !important; }
+        a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        section { scroll-margin-top: 20px; }
+        @media (max-width: 768px) {
+            .image-row { grid-template-columns: 1fr; margin-bottom: 36px; }
+            .container { padding: 32px 18px; }
+            header { margin-bottom: 32px; padding-bottom: 24px; }
+            header h1 { font-size: clamp(1.7rem, 7vw, 2.5rem); }
+            section { margin-bottom: 48px; }
+            .contact-info { gap: 20px; }
+        }
     </style>
 </head>
 <body>
@@ -125,7 +155,8 @@
         
         <header>
             <h1>Andy Jenkinson</h1>
-            <p>Composer &bull; Sound Artist &bull; Teletext Artist</p>
+            <p>Composer &bull; Sound Artist &bull; Instrument Designer &bull; Teletext Artist</p>
+            <nav class="site-nav" aria-label="Portfolio sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#performances">Performances</a><a href="#gba">Game Boy Advance</a><a href="#software">Software</a><a href="#media">Media</a><a href="#contact">Contact</a></nav>
         </header>
 
         <div class="image-row">
@@ -133,37 +164,62 @@
             <img src="https://butterflypolite.com/voltagemediation/andymachina.jpg" alt="Andy Jenkinson Machina Bristronica">
         </div>
 
-        <section>
-            <h2>Recent Works</h2>
-            <div class="grid">
-                <div>
-                    <div class="work-item">
-                        <strong>Teletext Art Installations</strong>
-                        <span>Machina Bristronica, Bristol (2025)</span>
-                    </div>
-                    <div class="work-item">
-                        <strong>ZX Spectrum Sound Installation</strong>
-                        <span>RRRepurpose - LCB Depot, Leicester (2025)</span>
-                    </div>
-                    <div class="work-item">
-                        <strong>Dyski Radio Music Residency</strong>
-                        <span>Sound Art & Composition Residency (2025)</span>
-                    </div>
-                </div>
-                <div>
-                    <p>Andy Jenkinson is a Leicester-based composer and sound artist whose practice explores the intersection of early home computing, modular synthesis, installation and performance. He works extensively with the 1982 Sinclair ZX Spectrum, composing in 1-bit Z80 assembly code and treating computational timing as musical material. His work investigates constraint and technological limitation while maintaining strong musical grounding.<br><br>
+        <section id="about">
+            <h2>About</h2>
+            <p class="intro">What might a machine become if its original purpose were no longer a constraint?</p>
+            <p>Andy Jenkinson is a Midlands-based composer, sound artist and educator whose practice explores the creative possibilities of obsolete technologies. Working with original home computers, handheld consoles, modular synthesis and broadcast media, he develops instruments and installations that treat code, timing, hardware limitations and stored musical data as compositional materials.</p>
+            <p>His work ranges from 1-bit music written in Z80 assembly for the 1982 Sinclair ZX Spectrum to bidirectional instruments connecting Nintendo Game Boy Advance hardware with Eurorack. Rather than recreating historical experiences, he explores alternative technological trajectories: familiar machines acquiring unfamiliar musical roles.</p>
+            <p>Alongside his artistic practice, Andy has written and arranged music for musical theatre, advertisements, bands and solo artists, and teaches music technology and composition for media at FE and HE level.</p>
+            <p><a href="AndyJenkinsonArtist.pdf">Artist CV (PDF)</a> &middot; <a href="https://teletextart.co.uk/artists/andy-jenkinson-andyuglifruit">Teletext artist profile</a></p>
+        </section>
 
-He has presented gallery installations and live performances using the ZX Spectrum alongside modular synths, and recently took part in the Dyski radio Sound art residency.<br><br>
-
-Alongside his artistic practice, he has written and arranged music for musical theatre, advertisements, bands and solo artists, and teaches music technology and composition for media at FE and HE level.</p>
-                    <p><a href="https://butterflypolite.com/andy/manifesto.pdf" target="_blank">Article: The Most Interesting Machines Say 'No' (PDF, Machine Zine, 2026)</a><br>
-                        <a href="https://butterflypolite.com/voltagemediation/beeptobeaty.pdf" target="_blank">Article: From BEEP to Beauty (PDF, BreakSpace Magazine, 2025)</a><br>
-                    <a href="https://teletextart.co.uk/artists/andy-jenkinson-andyuglifruit" target="_blank">Teletext Artist Profile</a></p>
-                    <p><a href="AndyJenkinsonArtist.pdf" target="_blank">Artist CV (PDF)</a><br>
-                </div>
+        <section id="projects">
+            <h2>Selected artistic projects</h2>
+            <div class="project-grid">
+                <article class="project-card">
+                    <p class="eyebrow">Installation / computational sound</p>
+                    <h3><a href="../arts/">Executable Structures</a></h3>
+                    <p>Interactive 1-bit compositions generated in real time on original ZX Spectrum hardware, with joystick navigation and headphone listening.</p>
+                </article>
+                <article class="project-card">
+                    <p class="eyebrow">Active artistic research</p>
+                    <h3><a href="../voltagemediation/">Voltage Mediation</a></h3>
+                    <p>Bidirectional interaction between discrete computational timing and analogue voltage systems. A working emulated proof of concept and dedicated hardware interfaces in development.</p>
+                </article>
+                <article class="project-card">
+                    <p class="eyebrow">Performance proposal</p>
+                    <h3><a href="../epoch/">Voltage Epochs</a></h3>
+                    <p>A cross-generational dialogue between original ZX Spectrum hardware, radio transmission, analogue synthesis and modern emulation.</p>
+                </article>
+                <article class="project-card">
+                    <p class="eyebrow">Installation concept / in development</p>
+                    <h3>UN-NINTENDED</h3>
+                    <p>A proposed headphone-based installation exploring the musical data within original Game Boy Advance cartridges, reinterpreted through modular control.</p>
+                    <a href="#gba">Explore the Game Boy Advance instruments</a>
+                </article>
             </div>
         </section>
 
+        <section id="performances">
+            <h2>Performances &amp; exhibitions</h2>
+            <div class="grid">
+                <div>
+                    <p class="eyebrow">Forthcoming</p>
+                    <div class="work-item"><strong>COMPUTALA 2027</strong><span>Live performance — programme details to follow.</span></div>
+                    <p class="eyebrow">Selected previous work</p>
+                    <div class="work-item"><strong><a href="#emf2026">The Machine That Says No</a></strong><span>EMF Camp, 2026 — illustrated lecture and live 1-bit music demonstration</span></div>
+                    <div class="work-item"><strong>Teletext Art Installations</strong><span>Machina Bristronica, Bristol (2025)</span></div>
+                    <div class="work-item"><strong>ZX Spectrum Sound Installation</strong><span>RRRepurpose — LCB Depot, Leicester (2025)</span></div>
+                    <div class="work-item"><strong>Dyski Radio Music Residency</strong><span>Sound Art &amp; Composition Residency (2025)</span></div>
+                </div>
+                <div>
+                    <p class="eyebrow">Writing &amp; documentation</p>
+                    <div class="work-item"><strong><a href="https://butterflypolite.com/andy/manifesto.pdf">The Most Interesting Machines Say 'No'</a></strong><span>Machine Zine, 2026 (PDF)</span></div>
+                    <div class="work-item"><strong><a href="https://butterflypolite.com/voltagemediation/beeptobeaty.pdf">From BEEP to Beauty</a></strong><span>BreakSpace Magazine (PDF)</span></div>
+                    <div class="work-item"><strong><a href="https://teletextart.co.uk/artists/andy-jenkinson-andyuglifruit">Teletext artist profile</a></strong><span>Selected visual work</span></div>
+                </div>
+            </div>
+        </section>
 
 <!-- EMF2026 LECTURE & PERFORMANCE -->
         <section id="emf2026">
@@ -173,9 +229,40 @@ Alongside his artistic practice, he has written and arranged music for musical t
             <div class="video-container">
                 <iframe width="1024" height="576" src="https://media.ccc.de/v/emf2026-157-1-the-machine-that-says-no-1-bit-music-on-the-zx-spectrum/oembed" frameborder="0" allowfullscreen></iframe>
             </div>
+            <p><a href="https://media.ccc.de/v/emf2026-157-1-the-machine-that-says-no-1-bit-music-on-the-zx-spectrum">Watch the recording on media.ccc.de</a></p>
         </section>
 
- <!-- NEW: SOFTWARE & INSTRUMENT DESIGN -->
+        <section id="gba">
+            <h2>Reimagining the Game Boy Advance</h2>
+            <p class="intro">Four instruments, one handheld console, a different technological future.</p>
+            <p>These four program cards for the Music Thing Modular Workshop Computer load custom software onto original Game Boy Advance hardware through its link port. A shared communication architecture allows the console and the modular system to exchange musical control data, without modification to the console. The GBA's screen and controls provide an instrument interface; the sound is generated or played back on the handheld itself.</p>
+            <div class="project-grid">
+                <article class="project-card">
+                    <p class="eyebrow">01 / Native synthesis</p>
+                    <h3><a href="https://github.com/uglifruit/89_GBA">GBA PSG Voice</a></h3>
+                    <p>Repurposes the four native sound channels as a CV-controlled synthesiser, with programmable envelopes, ornaments, modulation and patch memory.</p>
+                    <p><a href="https://youtu.be/Y_fqK4FyiVg">Setup video</a> &middot; <a href="https://youtu.be/Hya3-_Gx0ko">Demonstration</a></p>
+                </article>
+                <article class="project-card">
+                    <p class="eyebrow">02 / Real-time synthesis</p>
+                    <h3><a href="https://github.com/uglifruit/GBA_FM">GBA FM Voice</a></h3>
+                    <p>Computes FM synthesis on the original console: two two-operator voices or one four-operator voice with eight algorithms, plus drum mode.</p>
+                </article>
+                <article class="project-card">
+                    <p class="eyebrow">03 / Musical data</p>
+                    <h3><a href="https://github.com/uglifruit/GBA-Music-Mangle">GBA Music Mangle</a></h3>
+                    <p>Finds and plays musical data from game cartridges, with modular control of tempo, looping, transposition, instrumentation and note-level disruption.</p>
+                </article>
+                <article class="project-card">
+                    <p class="eyebrow">04 / Stored sound</p>
+                    <h3><a href="https://github.com/uglifruit/GBA-Samples">GBA Samples</a></h3>
+                    <p>Turns the instruments, percussion and effects stored in compatible cartridges into a two-voice sample instrument, with CV selection, pitch and trigger control.</p>
+                </article>
+            </div>
+            <p>PSG and FM use the console as a synthesiser; Music Mangle and Samples instead reinterpret existing cartridge data. Together they investigate how a machine's original architecture and cultural history can become part of a new musical language.</p>
+        </section>
+
+ <!-- SOFTWARE & INSTRUMENT DESIGN -->
         <section id="software">
             <h2>Open Source Software & Instrument Design</h2>
             
@@ -184,7 +271,7 @@ Alongside his artistic practice, he has written and arranged music for musical t
                 These modules and applets represent a deep integration of legacy computing, modular synthesis, and generative logic.
             </div>
 
-            <p>Released as open-source contributions to the wider maker and electronic music communities, these tools are now part of the official Phazerville and Music Thing Modular Workshop Computer ecosystems, heavily accelerating the creative workflows of other musicians. A vital component of this development pipeline is utilizing AI specifically Claude as a collaborative coding partner to rapid-prototype DSP engines and advanced generative logic.</p>
+            <p>My software practice includes contributions to the Phazerville and Music Thing Modular Workshop Computer ecosystems as well as independently published instruments. I use AI-assisted coding alongside hardware testing and musical experimentation to develop DSP engines, generative systems and interfaces. The following is a selection of projects; the <a href="#gba">four Game Boy Advance instruments</a> are documented separately above.</p>
 
             <div class="table-container">
                 <table>
@@ -199,7 +286,7 @@ Alongside his artistic practice, he has written and arranged music for musical t
                         <!-- Music Thing Modular -->
                         <tr>
                             <td class="platform" rowspan="8">Music Thing Modular<br><a href="https://computer.musicthing.co.uk/"target="_blank">Workshop Computer</a></td>
-                            <td class="project-name">61 ZX</td>
+                            <td class="project-name"><a href="https://github.com/uglifruit/WorkshopZX">61 ZX</a></td>
                             <td>A cycle-accurate ZX Spectrum 128K emulator that turns modular jacks into a patchable control surface. <em>(Phase 0 of Voltage Mediation)</em></td>
                         </tr>
                         <tr>
@@ -260,13 +347,14 @@ Alongside his artistic practice, he has written and arranged music for musical t
                     </tbody>
                 </table>
             </div>
-            <p> Rather than just software, some of these are custom-built <em>mediators</em>. In <em>'ZX'</em> I writing in Z80 assembly and C++, and have designed a tool to ensure the "ghosts in the machine" of legacy hardware can speak natively to modern Eurorack systems.</p>
+            <p>Several of these projects are custom-built <em>mediators</em> rather than conventional software instruments. WorkshopZX, for example, connects Z80 programs with the physical inputs and outputs of a modular synthesiser. It is the working Phase 0 prototype of Voltage Mediation.</p>
+            <p><a href="https://photos.app.goo.gl/jZa9P2bu9YWLqWy48">WorkshopZX development videos</a> &middot; <a href="https://github.com/uglifruit">GitHub — software projects</a></p>
             <p><a href="https://butterflypolite.com/voltagemediation/" target="_blank">&rarr; Read more about Voltage Mediation</a></p>
         </section>
 
 
 
-        <section>
+        <section id="media">
             <h2>Curated Video Playlists</h2>
             <div class="grid">
                 <div>
@@ -323,7 +411,7 @@ Alongside his artistic practice, he has written and arranged music for musical t
             </div>
         </section>
 
-        <footer>
+        <footer id="contact">
             <div class="contact-info">
                 <div>
                     <strong>EMAIL</strong><br>
