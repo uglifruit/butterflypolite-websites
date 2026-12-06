@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Executable Structures — A Live 1-Bit Sound Installation (Andy Jenkinson)</title>
+  <meta name="description" content="Executable Structures is an interactive, headphone-based sound installation using original 1982 Sinclair ZX Spectrum hardware running custom Z80 assembly to generate live 1-bit audio via timing loops." />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --panel:#12131a;
+      --text:#e9e9ef;
+      --muted:#b7b7c6;
+      --rule:rgba(255,255,255,.12);
+      --accent:#7de2ff;
+      --accent2:#b7ff7d;
+      --max: 980px;
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(125,226,255,.10), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(183,255,125,.08), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      border-bottom:1px solid var(--rule);
+      background: rgba(18,19,26,.65);
+      backdrop-filter: blur(10px);
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      font-size: 14px; letter-spacing:.08em; text-transform:uppercase;
+      color:var(--muted);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 22px rgba(125,226,255,.35);
+      flex:0 0 auto;
+    }
+    h1{margin:10px 0 8px; font-size: clamp(28px, 4vw, 44px); line-height:1.15}
+    .sub{margin:0; color:var(--muted); font-size: 18px; max-width: 70ch}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    @media (max-width: 860px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background: rgba(18,19,26,.72);
+      border:1px solid var(--rule);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+    .hero{
+      padding:0;
+      overflow:hidden;
+    }
+    .hero img{
+      width:100%;
+      height:auto;
+      display:block;
+      background:#0f1118;
+    }
+    .caption{
+      padding:12px 14px;
+      border-top:1px solid var(--rule);
+      color:var(--muted);
+      font-size: 14px;
+    }
+    h2{margin:0 0 10px; font-size: 20px}
+    p{margin: 0 0 12px}
+    ul{margin:0; padding-left: 18px}
+    li{margin: 6px 0}
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    @media (max-width: 860px){ .two{grid-template-columns:1fr} }
+    .badge{
+      display:inline-block;
+      font-size: 12px;
+      padding:6px 10px;
+      border:1px solid var(--rule);
+      border-radius:999px;
+      color:var(--muted);
+      margin: 6px 8px 0 0;
+    }
+    .small{font-size: 14px; color: var(--muted)}
+    .rule{border-top:1px solid var(--rule); margin: 18px 0}
+    footer{border-top:1px solid var(--rule); color:var(--muted)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="kicker"><span class="dot"></span>Interactive installation • Live 1-bit sound • Original 1982 hardware</div>
+      <h1>Executable Structures</h1>
+      <p class="sub">
+        A headphone-based, interactive sound installation using an original Sinclair ZX Spectrum running custom Z80 assembly
+        to generate real-time 1-bit audio via processor timing loops.
+      </p>
+
+      <div class="grid">
+        <!-- HERO / MAIN IMAGE -->
+        <div class="card hero">
+          <!-- Replace with your own image path -->
+          <img src="https://butterflypolite.com/arts/AJinstallation.jpg" alt="Executable Structures installation photo (Sinclair ZX Spectrum interactive 1-bit sound installation)" />
+          <div class="caption">Installation view. Photo: Andy Jenkinson.</div>
+        </div>
+
+        <!-- QUICK FACTS -->
+        <div class="card">
+          <h2>At a glance</h2>
+          <ul>
+            <li><strong>Format:</strong> autonomous installation (set-and-forget)</li>
+            <li><strong>Interaction:</strong> joystick navigation + headphone listening</li>
+            <li><strong>Audio:</strong> live 1-bit sound generation (no samples, no playback)</li>
+            <li><strong>Hardware:</strong> original 1982 Sinclair ZX Spectrum</li>
+            <li><strong>Software:</strong> custom Z80 assembly timing engines</li>
+          </ul>
+          <div class="rule"></div>
+          <div>
+            <span class="badge">Creative coding</span>
+            <span class="badge">Computational sound</span>
+            <span class="badge">Legacy systems</span>
+            <span class="badge">Interactive audio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="two">
+      <!-- DESCRIPTION -->
+      <section class="card">
+        <h2>Project description</h2>
+        <p>
+          <em>Executable Structures</em> presents the Sinclair ZX Spectrum as a live computational sound instrument.
+          All audio is generated in real time through custom Z80 assembly code running on original hardware.
+          There are no samples, no playback files and no emulation.
+          Sound emerges directly from processor timing loops that toggle a single 1-bit voltage state,
+          producing rhythm and pitch through binary switching alone.
+        </p>
+        <p>
+          Visitors interact with the system using a joystick interface and listen through headphones.
+          The installation offers a series of executable compositions: navigable structures that exist only
+          while the machine is running. Each action alters timing relationships and structural behaviour,
+          allowing audiences to hear computation unfolding as rhythm, texture and form.
+        </p>
+        <p>
+          By making processor timing perceptible as sound, the work reframes a domestic microcomputer as a contemporary
+          sound engine and foregrounds constraint as compositional method. The ZX Spectrum’s extreme technical limits
+          — 1-bit audio, minimal memory and strict processor timing — become the defining aesthetic language.
+        </p>
+      </section>
+
+      <!-- VIDEO + DOCS -->
+    
+    
+    <aside class="card">
+  <h2>Documentation</h2>
+  <p class="small">
+    Short documentation video showing the ZX Spectrum installation software running live.
+  </p>
+
+  <div class="rule"></div>
+
+  <p><strong>Video demonstration</strong></p>
+
+  <iframe
+    title="Executable Structures — ZX Spectrum Installation Demo"
+    width="100%" height="260"
+    style="border:1px solid rgba(255,255,255,.12); border-radius:12px;"
+    src="https://www.youtube.com/embed/zeN3V8KRSnw"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
+
+  <p class="small" style="margin-top:10px;">
+    Watch on YouTube:
+    <a href="https://youtu.be/zeN3V8KRSnw" target="_blank" rel="noopener">
+      https://youtu.be/zeN3V8KRSnw
+    </a>
+  </p>
+
+  <div class="rule"></div>
+
+  <p><strong>Project materials</strong></p>
+  <ul>
+    <li><a href="AndyJenkinsonArtist.pdf">Artist CV (PDF)</a></li>
+    <li><a href="AndyJenkinson-ProjectDossier.pdf">Project dossier (PDF)</a> [updated 15/2/26]</li>
+  </ul>
+</aside>
+
+    </div>
+
+    <div class="two" style="margin-top:18px;">
+      <!-- TECH NOTES -->
+      <section class="card">
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>Sound source:</strong> 1-bit beeper output created by toggling a single state at audio rates.</li>
+          <li><strong>Composition method:</strong> timing-loop engines where musical structure is the consequence of CPU time allocation.</li>
+          <li><strong>Interactivity:</strong> joystick inputs select and navigate executable structures.</li>
+          <li><strong>Listening mode:</strong> headphones only (no amplified sound), suitable for shared exhibition environments.</li>
+        </ul>
+        <p class="small" style="margin-top:10px;">
+           Different beeper 'engines' have different audio character; all from a single beeper and the careful construction of timing loops within the code itself.<br>
+        </p>
+      </section>
+
+      <!-- INSTALL REQUIREMENTS -->
+      <section class="card">
+        <h2>Installation requirements</h2>
+        <ul>
+          <li><strong>Footprint:</strong> 1 table (approx. 120 × 60 cm) + 1 chair or stool (optional).</li>
+          <li><strong>Power:</strong> 1 mains outlet.</li>
+          <li><strong>Audio:</strong> headphones only (supplied with the work).</li>
+          <li><strong>Lighting:</strong> standard gallery lighting (low ambient light preferred but not required).</li>
+          <li><strong>Access:</strong> clear signage encouraging one visitor at a time (or specify multiple stations if provided).</li>
+        </ul>
+        <div class="rule"></div>
+        <p class="small">
+          <strong>Safety & robustness:</strong> all equipment is table-mounted; no ceiling rigging, drilling, or permanent venue modifications required.
+        </p>
+      </section>
+    </div>
+
+    
+
+    <section class="card" style="margin-top:18px;">
+      <h2>Credits</h2>
+      <p class="small">
+        Concept, software and installation: Andy Jenkinson.<br/>
+        Hardware: Sinclair ZX Spectrum (1982) and supporting interface components (as required).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap small">
+      © <span id="y"></span> Andy Jenkinson • <span class="mono">Executable Structures</span>
+      <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+    </div>
+  </footer>
+</body>
+</html>
