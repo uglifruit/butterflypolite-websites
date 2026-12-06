@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -82,7 +82,7 @@
         }
         .media-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 20px;
             margin: 30px 0;
         }
@@ -106,7 +106,8 @@
         }
         .nav-links {
             display: flex;
-            gap: 20px;
+            gap: 12px 20px;
+            flex-wrap: wrap;
             margin-top: 20px;
             font-size: 0.9em;
         }
@@ -119,6 +120,8 @@
             margin-bottom: 30px;
             filter: grayscale(80%);
         }
+        a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
+        @media (max-width: 600px) { h1 { font-size: 1.8em; } th, td { padding: 7px; overflow-wrap: anywhere; } .container { padding: 24px 14px; } }
     </style>
 </head>
 <body>
@@ -238,15 +241,22 @@
         <h3>Profile</h3>
         <p>My visual and sonic practice explores human-computer interaction, creative friction, and the artistic potential of constrained technologies. Working extensively with 1-bit Z80 assembly code on Sinclair ZX Spectrum hardware and embedded C++ DSP firmware for modular synthesis, I design custom hardware that bridges the digital logic of vintage microcomputers with the bipolar control voltages of analog Eurorack systems.</p>
 
+        <p>My recent work also explores the Game Boy Advance as a musical instrument, using its original sound architecture and cartridge data as compositional resources. See the <a href="../andy/#gba">Game Boy Advance instrument series</a> for documentation.</p>
+
         <h3>Professional Background</h3>
         <ul>
             <li>Educator in Music Technology and Composition for Media, Leicester College.</li>
         </ul>
 
+        <h3>Forthcoming</h3>
+        <ul>
+            <li><strong>2027</strong> – COMPUTALA: live performance (programme details to follow).</li>
+        </ul>
+
         <h3>Selected Exhibitions, Installations & Performances</h3>
         <ul>
-            <li><strong>2026</strong> – EMFCamp, Herefordshire, UK: "The Machine That Says No: 1-Bit Music on the ZX Spectrum" (Illustrated Lecture & Live Demonstration)</li>
-            <li><strong>2026</strong> – LCB Depot, Leicester, UK: ZX Spectrum sound installation</li>
+            <li><strong>2026</strong> – EMF Camp, Herefordshire, UK: <a href="https://media.ccc.de/v/emf2026-157-1-the-machine-that-says-no-1-bit-music-on-the-zx-spectrum">The Machine That Says No: 1-Bit Music on the ZX Spectrum</a> (illustrated lecture and live demonstration)</li>
+            <li><strong>2025</strong> – LCB Depot, Leicester, UK: ZX Spectrum sound installation</li>
             <li><strong>2025</strong> – Machina Bristronica, Bristol, UK: ZX Spectrum live set & Open Mic modular synthesizer set</li>
             <li><strong>2025</strong> – LCB Depot Gallery, Leicester, UK: Computala</li>
         </ul>
@@ -258,7 +268,9 @@
 
         <h3>Selected Open-Source Releases & Publications</h3>
         <ul>
-            <li><strong>2026</strong> – 'ZX' program card – A cycle-accurate ZX Spectrum emulator developed for the Music Thing Modular Workshop Computer.</li>
+            <li><strong>2026</strong> – <a href="https://github.com/uglifruit/WorkshopZX">WorkshopZX</a> – A ZX Spectrum emulator with bidirectional CV and gate interaction, developed for the Music Thing Modular Workshop Computer (Phase 0 of Voltage Mediation).</li>
+            <li><strong>2026</strong> – Game Boy Advance instrument series: <a href="https://github.com/uglifruit/89_GBA">PSG Voice</a>, <a href="https://github.com/uglifruit/GBA_FM">FM Voice</a>, <a href="https://github.com/uglifruit/GBA-Music-Mangle">Music Mangle</a> and <a href="https://github.com/uglifruit/GBA-Samples">Samples</a>. Four related instruments connecting original Nintendo hardware to Eurorack.</li>
+            <li><strong>2026</strong> – <a href="../voltagemediation/">Voltage Mediation</a> – independently funded preliminary development, including a working emulated proof of concept and custom digital and analogue interfaces in development with Quazar.</li>
             <li><strong>2026</strong> – "The Most Interesting Machines Say 'No'" – Essay published in Machine Zine, Issue 1.</li>
             <li><strong>2026</strong> – Phazerville Custom DSP Applets – Open-source firmware development for the Ornament & Crime Eurorack module.</li>
             <li><strong>2026</strong> – Numerous program cards developed for the Music Thing Modular Workshop Computer.</li>
@@ -269,4 +281,3 @@
 </body>
 </html>
 
-```
