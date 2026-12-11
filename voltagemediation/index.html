@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voltage Mediation — Andy Jenkinson</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; line-height: 1.5; margin: 0; padding: 0; color:#111; background:#fff; }
+    * { box-sizing: border-box; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin: 0 0 8px 0; }
+    .sub { color:#444; margin: 0 0 18px 0; }
+    .nav { border-top:1px solid #ddd; border-bottom:1px solid #ddd; padding: 10px 0; margin: 18px 0 24px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .nav a { margin-right: 0; }
+    .grid > div { min-width: 0; }
+    a:focus-visible { outline: 2px solid #0a4cff; outline-offset: 3px; }
+    @media(max-width: 520px) { .wrap { padding: 16px; } }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media(min-width: 900px){ .grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .box { border:1px solid #ddd; padding: 14px; }
+    .small { font-size: 0.95em; color:#333; }
+    .muted { color:#555; }
+    .list-tight { margin: 8px 0; padding-left: 18px; }
+    .thumb { width: 100%; height: auto; border:1px solid #ddd; }
+    .caption { font-size: 0.9em; color:#444; margin-top: 6px; }
+    .hr { height:1px; background:#ddd; margin: 22px 0; }
+    .tag { display:inline-block; border:1px solid #ddd; padding:2px 8px; margin: 0 6px 6px 0; font-size: 0.9em; color:#333; }
+    code { background:#f3f3f3; padding: 1px 4px; }
+    a { color:#0a4cff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+  .migration-nav{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 0;margin:0 0 22px;border-bottom:1px solid currentColor;font-size:.85rem;line-height:1.5}.migration-nav a{white-space:nowrap} .migration-nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+<nav class="migration-nav" aria-label="Site navigation"><a href="../">Home</a><a href="../andy/">Portfolio</a><a href="../arts/">Installations</a><a href="../teletext/">Teletext</a><a href="../articles/">Articles</a><a href="../voltagemediation/">Research</a></nav>
+    <h1>Voltage Mediation</h1>
+    <p class="sub">
+      Research &amp; Development of Hybrid Digital–Analogue Sound Systems<br>
+      <strong>Andy Jenkinson</strong> (Leicester, UK)
+    </p>
+
+    <div class="nav">
+      <a href="#overview">Overview</a>
+      <a href="#question">Research Question</a>
+      <a href="#system">System</a>
+      <a href="#phases">Phases</a>
+      <a href="#development">Development</a>
+      <a href="#parallel-research">Parallel research</a>
+      <a href="#media">Media</a>
+      <a href="#press">Press</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="grid">
+      <div>
+
+        <h2 id="overview">Overview</h2>
+        <p>
+          <strong>Voltage Mediation</strong> is a four-month research and development project investigating how
+          binary computational timing systems can meaningfully interact with analogue voltage-based sound architectures.
+          It explores bidirectional translation between <strong>1982 Sinclair ZX Spectrum 1-bit audio</strong> and
+          contemporary <strong>Eurorack modular synthesis</strong>, treating translation not as simple conversion,
+          but as a site of instability, negotiation and compositional discovery.
+        </p>
+
+        <div class="box">
+          <p class="small"><strong>Format</strong></p>
+          <ul class="list-tight">
+            <li>Prototype hybrid instrument (ZX Spectrum ↔ CV)</li>
+            <li>Lecture-performance (30–45 mins) + discussion</li>
+            <li>Two public development sharings (Midlands, UK)</li>
+            <li>Documentation + written reflection (methods, findings, limitations)</li>
+          </ul>
+          <p class="small muted">
+            This page is a living research diary, documenting the development of Voltage Mediation for partners, festivals and funders. (Last updated: <strong>06/12/26</strong>)
+          </p>
+        </div>
+
+        <h2 id="question">Research Question</h2>
+        <p>
+          <strong>What forms of musical coherence and instability emerge when discrete digital timing structures are
+          mediated through continuous analogue voltage systems — and how might this alter compositional behaviour in both domains?</strong>
+        </p>
+
+        <p>
+          The ZX Spectrum’s 1-bit audio is an extreme form of digital austerity: rhythm and pitch generated through strict
+          processor timing loops and binary state switching. Modular synthesis descends from voltage-controlled traditions in which
+          sound emerges from continuous electrical variation, drift and feedback. Voltage Mediation stages a structured dialogue between
+          these two lineages: order and entropy, quantisation and fluctuation, clock and drift.
+        </p>
+
+        <h2 id="system">System (Prototype)</h2>
+        <p class="small muted">In development — details will evolve during R&amp;D.</p>
+
+        <div class="box">
+          <p class="small"><strong>Core components</strong></p>
+          <ul class="list-tight">
+            <li><strong>Custom ZX Spectrum compositional software</strong> (1-bit timing-loop sound generation)</li>
+            <li><strong>Digital-to-voltage translation interface</strong> (timing/structure → CV &amp; gates)</li>
+            <li><strong>Modular synthesis architecture</strong> able to respond to, filter and destabilise computational structures</li>
+            <li><strong>Bidirectional behaviours</strong> where analogue drift/feedback can influence digital timing outcomes</li>
+          </ul>
+          <p class="small">
+            The work begins from instability (misalignment / unresolved rhythmic structures). Through analogue mediation
+            (filtering clocks, scaling voltages, tuning relationships) coherence is allowed to emerge — then deliberately destabilised again.
+          </p>
+        </div>
+
+        <h2 id="phases">Research &amp; Development Phases</h2>
+        <p class="small muted">Phase 0 establishes a working proof of concept; the original four-month research programme comprises Phases 1–4.</p>
+        <ul class="list-tight">
+          <li><strong>Phase 0 — Emulated ZX Spectrum within Eurorack</strong>: working proof of concept using the Music Thing Modular Workshop Computer (<a href="#phase-zero">WorkshopZX</a>)</li>
+          <li><strong>Phase 1 — System Prototyping</strong>: interface development now underway with Quazar; stability &amp; drift threshold testing; bidirectional control structures</li>
+          <li><strong>Phase 2 — Spatial &amp; Compositional Development</strong>: multichannel/diffusion experiments; lecture-performance structure</li>
+          <li><strong>Phase 3 — Public Development Sharings</strong>: two informal sharings + discussion (partner venues in principle)</li>
+          <li><strong>Phase 4 — Refinement &amp; Documentation</strong>: consolidate portable prototype; film documentation; publish written reflection</li>
+        </ul>
+
+        <div class="hr"></div>
+
+        <h2 id="development">Development</h2>
+        <p class="small muted">Project progress — independently funded preliminary research and development, 2026.</p>
+
+        <div class="box">
+          <h3 id="phase-zero">Phase 0 — A ZX Spectrum inside Eurorack</h3>
+          <p>
+            WorkshopZX is the first practical implementation of Voltage Mediation: a program card for the Music Thing Modular
+            Workshop System Computer which places an emulated ZX Spectrum within a Eurorack system.
+            It provides a working environment for exploring bidirectional interaction between Z80 software and voltage-controlled synthesis.
+          </p>
+          <p>
+            Gates and control voltages can be mapped to keyboard or joystick inputs, or made available as data to a Spectrum program.
+            Conversely, the beeper, border colour, AY sound and even the contents of a selected memory location can be exposed as pulse,
+            audio or control-voltage outputs. Programs written in BASIC or Z80 assembly can therefore participate directly in a modular patch.
+          </p>
+          <p>
+            Of particular interest is the possibility of a feedback loop: voltages influence the behaviour of a program, whose computational
+            state can in turn influence the voltages in the modular system. Although the Spectrum is emulated at this stage, the interaction
+            with the modular is physical. This provides a practical testbed for the project's central research question before moving to original hardware.
+          </p>
+          <ul class="list-tight">
+            <li><a href="https://github.com/uglifruit/WorkshopZX" target="_blank" rel="noopener">WorkshopZX — source code, technical documentation and credits</a></li>
+            <li><a href="https://photos.app.goo.gl/jZa9P2bu9YWLqWy48" target="_blank" rel="noopener">WorkshopZX — development video archive (Google Photos)</a>: a collection of recordings documenting Phase 0 experiments and demonstrations.</li>
+            <li><a href="https://youtu.be/cyffn9YwBH0" target="_blank" rel="noopener">WorkshopZX — selected video demonstration (YouTube)</a></li>
+          </ul>
+        </div>
+
+        <div class="box" style="margin-top:18px;">
+          <h3 id="hardware-development">Phase 1 — Dedicated hardware interface</h3>
+          <p class="small muted">December 2026 — hardware design in progress</p>
+          <p>
+            Following the emulated proof of concept, development of dedicated interface hardware for physical ZX Spectrum / Z80-based
+            systems has begun in collaboration with Colin Piggot of Quazar, a specialist in expansion hardware for the SAM Coupé,
+            ZX Spectrum and RC2014-compatible computers.
+          </p>
+          <ul class="list-tight">
+            <li><strong>DIGI-8</strong> — an eight-bit digital input/output interface with eight inputs, eight outputs, individual status indicators and selectable I/O addressing. The PCB design has been produced.</li>
+            <li><strong>ANA-2</strong> — a companion interface with two analogue-to-digital and two digital-to-analogue channels, currently in the design stage.</li>
+          </ul>
+          <figure style="margin:18px 0;">
+            <a href="digi-8.webp" target="_blank" rel="noopener">
+              <img class="thumb" src="digi-8.webp" alt="DIGI-8 PCB layout showing eight digital inputs and outputs, status indicators and selectable I/O addressing" loading="lazy" style="display:block;max-width:420px;margin:0 auto;">
+            </a>
+            <figcaption class="caption">DIGI-8 PCB design render, December 2026. Custom eight-bit digital input/output interface designed by Colin Piggot / Quazar for Voltage Mediation. Click to enlarge.</figcaption>
+          </figure>
+          <p>
+            Together, the interfaces are intended to enable the two-way exchange of timing signals, gates and continuously varying control
+            voltages between physical computing hardware and Eurorack, subject to appropriate electrical interfacing and testing.
+            Unlike Phase 0, the next stage will allow the research to examine the timing and behaviour of physical Z80 hardware.
+          </p>
+          <p>
+            Preliminary hardware development is being undertaken through independent investment. The subsequent compositional research,
+            system testing and public development sharings remain part of the proposed research programme.
+          </p>
+          <p class="small"><a href="https://2014.samcoupe.com/" target="_blank" rel="noopener">Quazar — Colin Piggot's expansion hardware and custom design work</a></p>
+        </div>
+
+        <div class="hr"></div>
+
+        <h2 id="parallel-research">Parallel research — Game Boy Advance</h2>
+        <div class="box">
+          <p>
+            Alongside Voltage Mediation, I have developed four related musical instruments for the Music Thing Modular Workshop
+            Computer and original Nintendo Game Boy Advance hardware. Custom software is loaded through the console's link port,
+            establishing a two-way exchange of musical control data between the handheld and Eurorack without modifying the console.
+          </p>
+          <ul class="list-tight">
+            <li><a href="https://github.com/uglifruit/89_GBA">GBA PSG Voice</a> — voltage-controlled synthesis using the console's four native sound channels.</li>
+            <li><a href="https://github.com/uglifruit/GBA_FM">GBA FM Voice</a> — real-time two- or four-operator FM synthesis.</li>
+            <li><a href="https://github.com/uglifruit/GBA-Music-Mangle">GBA Music Mangle</a> — modular manipulation of music stored on original game cartridges.</li>
+            <li><a href="https://github.com/uglifruit/GBA-Samples">GBA Samples</a> — two-voice playback of samples directly from compatible game cartridges.</li>
+          </ul>
+          <p>
+            These instruments extend the broader investigation into how historical computing architectures can acquire new musical
+            roles through voltage-controlled interaction. They are a complementary research strand, rather than a phase of the
+            ZX Spectrum-focused Voltage Mediation project.
+          </p>
+          <p class="small"><a href="../andy/#gba">Read more: Reimagining the Game Boy Advance</a></p>
+        </div>
+        <div class="hr"></div>
+
+        <h2 id="media">Media</h2>
+
+        <div class="box" style="margin-bottom:18px;">
+          <h3>The Machine That Says No: 1-Bit Music on the ZX Spectrum</h3>
+          <p class="small muted">Electromagnetic Field (EMF Camp), Arcade Workshop — 18 July 2026</p>
+          <p>
+            A lecture-performance using original ZX Spectrum hardware to explore how pitch, rhythm, timbre and apparent polyphony can
+            emerge from a single binary sound output. Demonstrations of Z80 timing, pulse-width techniques and data used as sound
+            establish the compositional context for Voltage Mediation and its interest in technological constraint.
+          </p>
+          <p><a href="https://media.ccc.de/v/emf2026-157-1-the-machine-that-says-no-1-bit-music-on-the-zx-spectrum" target="_blank" rel="noopener">Watch the full recorded talk (23 minutes)</a></p>
+        </div>
+
+        <div class="box">
+          <p class="small"><strong>Instagram</strong></p>
+          <ul class="list-tight">
+            <li><a href="https://www.instagram.com/uglifruity/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+          <p class="small"><strong>YouTube/Other Media</strong></p>
+          <ul class="list-tight">
+            <li><a href="https://youtu.be/zeN3V8KRSnw" target="_blank" rel="noopener">ZX Spectrum Gallery Installation (Demo)</a></li>
+            <li><a href="https://www.youtube.com/watch?v=PP44uDBaMlk" target="_blank" rel="noopener">Machina Bristronica Performance clip</a></li>
+            <li><a href="https://teletextart.co.uk/artists/andy-jenkinson-andyuglifruit" target="_blank" rel="noopener">Teletext Artist</a></li>
+          </ul>
+          
+        </div>
+
+        <div class="hr"></div>
+
+        <h2 id="press">Press / Context</h2>
+        <div class="box">
+          <p class="small">
+            <strong>BreakSpace / ZX Spectrum magazine (2025)</strong> featured my artistic work, including:
+          </p>
+          <ul class="list-tight">
+            <li>A ZX Spectrum installation exhibited at <strong>LCB Gallery (Leicester)</strong></li>
+            <li>A ZX Spectrum performance at <strong>Machina Bristronica</strong> (run-up to the festival) and a <strong>Teletext art installation</strong></li>
+          </ul>
+          <p class="small muted">
+            <a href="beeptobeaty.pdf" target="_blank" rel="noopener">Article</a>: From BEEP to Beauty (BreakSpace Magazine, 2026)<br>
+          </p>
+          <p class="small muted">
+          <a href="../andy/manifesto.pdf" target="_blank">Article</a>: The Most Interesting Machines Say 'No' (Machine Zine, 2026)<br>
+            </p>     
+          
+          <p class="small">
+            <strong>Press enquiries</strong> 
+                <ul class="list-tight">
+                    <li>Email <a href="mailto:andyuglifruit@hotmail.com">andyuglifruit@hotmail.com</a></li>
+                    <li>Telephone (+44) 7722861387</li>
+                    </ul>
+
+        </div>
+
+
+<section class="card" style="margin-top:18px;">
+      <h2>Artist</h2>
+      <p>
+        <strong>Andy Jenkinson</strong> is a UK-based sound artist working with legacy computing systems, modular synthesis and
+        experimental sound. His practice centres on constraint-driven composition and hybrid digital–analogue systems, often using
+        the 1982 Sinclair ZX Spectrum as a programmable 1-bit instrument, alongside original Game Boy Advance hardware reimagined as a family of modular-controlled musical instruments.
+      </p>
+        <h3>What I make</h3>
+        <p>
+          My practice explores constraint, obsolescence and live systems: sound works and installations built from legacy computing,
+          broadcast aesthetics and hardware synthesis. I work with original machines (rather than emulation) wherever possible, using
+          low-level code and DIY interfaces to foreground the physical realities of timing, limitation and failure.
+        </p>
+        
+        <a href="../andy/AndyJenkinsonArtist.pdf">Artist CV (PDF)</a>
+      <p class="small">
+        Selected: Teletext Art Installations (Machina Bristronica, 2025) - ZX Spectrum Sound Installation (LCB Depot, 2025) - Dyski Radio Music Residency (2025) - The Machine That Says No, EMF Camp lecture-performance (2026).
+      </p>
+      <p class="small"><strong>Forthcoming:</strong> COMPUTALA 2027 — live performance. <a href="../andy/#performances">Artist portfolio and performance details</a>.</p>
+    </section>
+
+
+        
+
+      </div>
+
+      <div>
+        <div class="box">
+          <p class="small"><strong>Quick Tags</strong></p>
+          <span class="tag">ZX Spectrum sound</span>
+          <span class="tag">1-bit music</span>
+          <span class="tag">Eurorack</span>
+          <span class="tag">Lecture-performance</span>
+          <span class="tag">R&amp;D</span>
+          <span class="tag">Teletext installation</span>
+          <span class="tag">Teletext workshop</span>
+        </div>
+
+        <div class="box">
+          <p class="small"><strong>Images</strong></p>
+          <img class="thumb" src="../arts/AJinstallation.jpg" alt="ZX Spectrum installation">
+          <div class="caption">'48K - 1bit compositions'<br>ZX Spectrum Installation, LCB Gallery, Leicester (2025)</div>
+          <div style="height:10px"></div>
+          <img class="thumb" src="andylcbtalk.jpg" alt="Gallery Lecture">
+          <div class="caption">Performance And Talk, LCB Gallery (2025)</div><br>
+          <img class="thumb" src="andymachina.jpg" alt="Live performance (photo)">
+          <div class="caption">Performing live, Machina Bristronica (2025)</div>
+        </div>
+
+        <div class="box">
+          <p class="small"><strong>Partner / venue asks (in principle)</strong></p>
+          <ul class="list-tight">
+            <li>Host a 30–45 min development sharing + discussion</li>
+            <li>Provide a small space + basic PA (or headphones setup)</li>
+            <li>Preferred: audience of curious non-specialists + practitioners</li>
+          </ul>
+          <p class="small muted">
+            Or contact me for bespoke ideas.
+          </p>
+        </div>
+
+        <div class="box" id="contact">
+          <p class="small"><strong>Contact</strong></p>
+          <p class="small">
+            Email: <a href="mailto:andyuglifruit@hotmail.com">andyuglifruit@hotmail.com</a><br>
+            Telephone (+44) 7722861387<br>
+            Artist portfolio: <a href="../andy/">butterflypolite.com/andy/</a><br>
+            Installation: <a href="../arts/">Executable Structures</a><br>
+            Instagram: <a href="https://www.instagram.com/uglifruity/" target="_blank" rel="noopener">uglifruity</a>
+            YouTube: <a href="https://www.youtube.com/@uglifruity" target="_blank" rel="noopener">@uglifruity</a>
+          </p>
+          <p class="small muted">
+            PDF pack / dossier: <a href="VoltageMediation-ProjectDossier.pdf" target="_blank" rel="noopener">download</a>
+          </p>
+        </div>
+
+
+      </div>
+    </div>
+
+    <div class="hr"></div>
+    <p class="small muted">
+      © Andy Jenkinson — 2026
+    </p>
+  </div>
+</body>
+</html>
