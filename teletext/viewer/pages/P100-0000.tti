@@ -1,6 +1,6 @@
 DE,
 DS,inserter
-SP,C:\Users\andyu\Downloads\MB\P100-0000.tti
+SP,D:\MB-Teletext-teletext\P100-0000.tti
 PN,10000
 SC,0000
 PS,8000
@@ -27,7 +27,7 @@ OL,18,CCARTOON ART...G170CMUSIC ART ......G400
 OL,19,CCORPORATE ART.G140CZX SPECTRUM ART G220
 OL,20,C1980s ART ....G410CKIDS ART .......G350
 OL,21,CHORROR ART ...G660GTELETEXT INFO ..G270
-OL,22,CSCI-TECH ART .G200AMACHINA 2025 ...A250
+OL,22,CSCI-TECH ART .G200HMACHINA 2025I...A250
 OL,23,S                  C                    
-OL,24,AMachina 25  BHorror   CMusic  FSci-Tech
+OL,24,AWHAT'S ON MB 2025BHorrorCMusicFSci-Tech
 FL,250,660,400,200,8ff,8ff

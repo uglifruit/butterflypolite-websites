@@ -1,6 +1,6 @@
 DE,
 DS,inserter
-SP,C:\Users\andyu\Downloads\MB\P110-0000.tti
+SP,D:\MB-Teletext-teletext\P110-0000.tti
 PN,11000
 SC,0000
 PS,8000
@@ -8,10 +8,10 @@ CT,8,T
 RE,0
 OL,0,        D]CTeletext G\%%# %%a%dC%H:%M:%S
 OL,1,G                                       
-OL,2,R`pppp`ppp   U?//////]     
-OL,3,Rj ;1jj $z"700VW~k4{4##               
-OL,4,Rj }5jj %j !e%VWk5j4                 
-OL,5,R"####"###   U]        Dfor art's sake  
+OL,2,W`pppp`ppp   U?//////]     
+OL,3,Wj ;1jj $z"700VW~k4{4##               
+OL,4,Wj }5jj %j !e%VWk5j4                 
+OL,5,W"####"###   U]        Dfor art's sake  
 OL,6,U]                                     
 OL,7,G                                       
 OL,8,G                                       
