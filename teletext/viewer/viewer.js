@@ -3,7 +3,41 @@ import {parseTTI} from "./tti.js";
 const $=id=>document.getElementById(id);
 const pages=new Map(), files=new Map();
 const valid=n=>/^[1-8][0-9A-F]{2}$/.test(n);
-let display, number="100", sub=0, held=false, revealed=false, timer, digits="", digitTimer, loading=true, errors=0, discoveryWarning="";
+let display, number="100", sub=0, revealed=false, timer, digits="", digitTimer, loading=true, errors=0, discoveryWarning="";
+let pending=false, unavailable=false, rolling="100", carousel=[], cursor=-1, slotsWaited=0, headerLast="", cache=new Set(), cycleTimer, generation=0;
+function broadcastHeader(template,requested,rolling,now,partial=""){
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"short",month:"short",day:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(now);
+ const d=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+ const mon=String(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(d.month.slice(0,3))+1).padStart(2,"0");
+ const subs={"%%#":rolling,"%%a":d.weekday.slice(0,3),"%%b":d.month.slice(0,3),"%d":d.day,"%e":String(Number(d.day)).padStart(2," "),"%m":mon,"%y":d.year,"%H":d.hour,"%M":d.minute,"%S":d.second,"%%":"%"};
+ let body=(template&&template.trim()?template.slice(8):"\x06TELETEXT \x07%%# %%a%d\x03%H:%M:%S").replace(/%%[#ab]|%[demyHMS]|%%/g,k=>subs[k]);
+ const prefix=("P"+(partial?partial.padEnd(3,"-"):requested)).padEnd(8," ");
+ return (prefix+body).slice(0,40).padEnd(40," ");
+}
+function available(){return [...new Set(["100",...pages.keys()])].sort();}
+function refreshCarousel(){const old=rolling;carousel=available();cursor=carousel.indexOf(old);}
+function updateHeader(){
+ if(!display)return;
+ const template=pages.get(number)?.[sub]?.header||pages.get("100")?.[0]?.header;
+ const row=broadcastHeader(template,number,pending?rolling:number,new Date(),digits);
+ if(row===headerLast)return;
+ headerLast=row;display.setRow(0,row);if(revealed&&!pending&&!unavailable)display.toggleReveal();
+}
+function acquire(){
+ pending=false;unavailable=false;sub=0;slotsWaited=0;draw();
+}
+function tick(){
+ if(loading)return;
+ if(!carousel.length)refreshCarousel();
+ cursor=(cursor+1)%carousel.length;rolling=carousel[cursor];
+ if(pending){
+  if(rolling===number){acquire();}
+  else if(++slotsWaited>=carousel.length&&!carousel.includes(number)){pending=false;unavailable=true;draw();}
+ }
+ updateHeader();
+}
+function startCarousel(){clearInterval(cycleTimer);refreshCarousel();cycleTimer=setInterval(tick,Math.max(180,Math.min(450,Math.round(6000/carousel.length))));}
+
 const demo=[
 "\x06ANDY JENKINSON       ART SERVICE",
 "",
@@ -40,26 +74,32 @@ function updateCatalog(){
 function schedule(){
  clearTimeout(timer);
  const list=pages.get(number)||[];
- if(!held&&list.length>1)timer=setTimeout(()=>{sub=(sub+1)%list.length;draw();},list[sub].seconds*1000);
+ if(!pending&&!unavailable&&list.length>1)timer=setTimeout(()=>{sub=(sub+1)%list.length;draw();},list[sub].seconds*1000);
 }
 function draw(){
  if(!display)return;
- const list=pages.get(number)||[],p=list[sub];
+ const list=pages.get(number)||[],p=(!pending&&!unavailable)?list[sub]:undefined;
  const rows=Array(25).fill("");
- if(p){
+ if(pending||unavailable){
+  if(unavailable){rows[10]="\x03          PAGE NOT FOUND";rows[12]="\x07         Try page 100";}
+ }else if(p){
   rows.splice(0,25,...p.rows);
   if(!rows[0].trim())rows[0]="P"+number+"   ANDY JENKINSON";
  }else if(number==="100"){
   demo.forEach((r,i)=>rows[i]=r);
   if(pages.size){rows[4]="\x02    Select a page below:";const nums=[...pages.keys()].sort();for(let i=0;i<Math.min(nums.length,60);i+=6)rows[6+i/6]="\x06    "+nums.slice(i,i+6).join("  ");}
  }else{rows[0]="P"+number+"   ANDY JENKINSON";rows[10]="\x03          PAGE NOT FOUND";rows[12]="\x07         Try page 100";}
+ const template=p?.header||pages.get(number)?.[sub]?.header||pages.get("100")?.[0]?.header;
+ rows[0]=broadcastHeader(template,number,pending?rolling:number,new Date(),digits);
+ headerLast=rows[0];
  display.setPageRows(rows);
- if(revealed){display.toggleReveal();}
- $("readout").textContent="P"+number+(list.length>1?" "+(sub+1)+"/"+list.length:"");
+ if(revealed&&!pending&&!unavailable){display.toggleReveal();}
+ if(!pending&&!unavailable)cache=new Set((p?.links||[]).filter(n=>valid(n)&&n!=="8FF"&&pages.has(n)));
+ $("readout").textContent="P"+number+(!pending&&!unavailable&&list.length>1?" "+(sub+1)+"/"+list.length:"");
  $("screen").setAttribute("aria-label","Teletext page "+number+(p?.description?" — "+p.description:""));
- $("status").textContent=(loading?"Scanning artwork folder…":p?(p.description||p.filename)+(p.enhanced?" · enhancement packets not decoded":""):number==="100"?(pages.size?pages.size+" artwork pages available":"No artwork loaded yet"):"Page unavailable")+(errors?" · "+errors+" file(s) could not load":"")+(discoveryWarning?" · "+discoveryWarning:"");
+ $("status").textContent=(loading?"Scanning artwork folder…":pending?"Searching for page "+number+"…":unavailable?"Page unavailable":p?(p.description||p.filename)+(p.enhanced?" · enhancement packets not decoded":""):number==="100"?(pages.size?pages.size+" artwork pages available":"No artwork loaded yet"):"Page unavailable")+(errors?" · "+errors+" file(s) could not load":"")+(discoveryWarning?" · "+discoveryWarning:"");
  document.querySelectorAll("[data-fast]").forEach((b,i)=>{const n=p?.links[i];b.disabled=!n||!valid(n)||n==="8FF";b.title=b.disabled?"No link":"Page "+n;});
- $("subprev").disabled=$("subnext").disabled=list.length<2;
+ $("subprev").disabled=$("subnext").disabled=pending||unavailable||list.length<2;
  const dl=$("download"),url=p&&files.get(p.filename);
  dl.hidden=!url;if(url){dl.href=url;dl.download=p.filename;}
  $("catalog").value=number;
@@ -67,16 +107,19 @@ function draw(){
 }
 function tune(n,write=true){
  n=String(n).toUpperCase();if(!valid(n))return;
+ const cached=cache.has(n)||(!pending&&!unavailable&&n===number&&pages.has(n));
+ const request=++generation;
  number=n;sub=0;digits="";clearTimeout(digitTimer);revealed=false;$("reveal").setAttribute("aria-pressed","false");
  if(write&&location.hash!=="#"+n)history.pushState(null,"","#"+n);
+ pending=true;unavailable=false;slotsWaited=0;
+ if(!loading&&cached){acquire();return;}
  draw();
- // Conventional filenames remain usable even if GitHub's public API is unavailable.
- if(!pages.has(n)&&!loading)loadDirect(n);
+ if(!loading&&!pages.has(n)&&n!=="100")loadDirect(n,request);
 }
 const tried=new Set();
-async function loadDirect(n){
+async function loadDirect(n,request){
  if(tried.has(n))return;tried.add(n);
- try{await loadFile(n+".tti");updateCatalog();if(number===n)draw();}catch{}
+ try{await loadFile(n+".tti");updateCatalog();startCarousel();if(request===generation&&pending)slotsWaited=0;}catch{}
 }
 function key(k){
  if(k==="Clear"){digits="";clearTimeout(digitTimer);draw();return;}
@@ -84,7 +127,7 @@ function key(k){
  if(!/^[0-9]$/.test(k))return;
  if(!digits&&k==="0")return;
  digits+=k;
- $("readout").textContent="P"+digits.padEnd(3,"-");
+ $("readout").textContent="P"+digits.padEnd(3,"-");updateHeader();
  clearTimeout(digitTimer);
  if(digits.length===3){const n=digits;digits="";if(valid(n))tune(n);else draw();}
  else digitTimer=setTimeout(()=>{digits="";draw();},3000);
@@ -114,7 +157,7 @@ async function discover(){
  for(let i=0;i<names.length;i+=8){
   await Promise.all(names.slice(i,i+8).map(async n=>{try{await loadFile(n);}catch{errors++;}}));
  }
- loading=false;updateCatalog();draw();if(!pages.has(number))loadDirect(number);
+ loading=false;updateCatalog();startCarousel();if(number==="100"){acquire();}else{draw();if(!pages.has(number))loadDirect(number,generation);}
 }
 document.querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>key(b.dataset.key));
 document.querySelectorAll("[data-fast]").forEach(b=>b.onclick=()=>{const n=pages.get(number)?.[sub]?.links[Number(b.dataset.fast)];if(n)tune(n);});
@@ -122,16 +165,16 @@ $("index").onclick=()=>tune("100");
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 $("random").onclick=()=>{const nums=[...pages.keys()].filter(n=>n!==number);if(nums.length)tune(nums[Math.floor(Math.random()*nums.length)]);};
 $("catalog").onchange=e=>tune(e.target.value);
-$("hold").onclick=()=>{held=!held;$("hold").setAttribute("aria-pressed",String(held));schedule();};
-function stepSub(d){const len=pages.get(number)?.length||0;if(len>1){sub=(sub+d+len)%len;draw();}}
+function stepSub(d){const len=pages.get(number)?.length||0;if(!pending&&!unavailable&&len>1){sub=(sub+d+len)%len;draw();}}
 $("subprev").onclick=()=>stepSub(-1);$("subnext").onclick=()=>stepSub(1);
-$("reveal").onclick=()=>{if(!display)return;revealed=!revealed;display.toggleReveal();$("reveal").setAttribute("aria-pressed",String(revealed));};
+$("reveal").onclick=()=>{if(!display||pending||unavailable)return;revealed=!revealed;display.toggleReveal();$("reveal").setAttribute("aria-pressed",String(revealed));};
 $("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($("receiver").requestFullscreen)await $("receiver").requestFullscreen();else $("status").textContent="Fullscreen not supported in this browser.";}catch{$("status").textContent="Fullscreen unavailable.";}};
-$("local").onchange=async e=>{let first;for(const f of e.target.files){try{const b=new Uint8Array(await f.arrayBuffer());first??=parseTTI(b,f.name)[0]?.number;add(b,f.name,null);}catch{errors++;}}updateCatalog();if(first)tune(first);else draw();};
 window.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(/^\d$/.test(e.key)||e.key==="Escape"){e.preventDefault();key(e.key==="Escape"?"Clear":e.key);}else if(e.key==="ArrowLeft"){e.preventDefault();step(-1);}else if(e.key==="ArrowRight"){e.preventDefault();step(1);}});
 window.addEventListener("hashchange",()=>tune(location.hash.slice(1)||"100",false));
 try{
  const {Teletext}=await import("https://cdn.jsdelivr.net/npm/@techandsoftware/teletext@0.14.0/dist/teletext.min.js");
- display=Teletext();display.addTo("#screen");display.setDefaultG0Charset("g0_latin__english");display.setFont("monospace");
+ display=Teletext();display.addTo("#screen");display.setDefaultG0Charset("g0_latin__english");display.setFont("AJTeletext");
+ if(document.fonts){await document.fonts.load("16px AJTeletext").catch(()=>{});}
+ setInterval(updateHeader,250);
  const start=location.hash.slice(1).toUpperCase();tune(valid(start)?start:"100",false);await discover();
 }catch(e){$("status").textContent="Receiver could not start: "+e.message;}

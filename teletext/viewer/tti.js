@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
-export function decodeRow(s) {
+export function decodeRow(s, width=40) {
   let out="";
   for(let i=0;i<s.length;i++){
     let c=s.charCodeAt(i);
@@ -7,7 +7,7 @@ export function decodeRow(s) {
     else if(c>=128 && c<=159)c-=128;
     out+=String.fromCharCode(c&127);
   }
-  return out.slice(0,40).padEnd(40," ");
+  return width===null?out:out.slice(0,width).padEnd(width," ");
 }
 export function parseTTI(bytes,filename="") {
   const text=Array.from(bytes,b=>String.fromCharCode(b)).join("").replace(/^\xEF\xBB\xBF/,"");
@@ -29,7 +29,7 @@ export function parseTTI(bytes,filename="") {
     if(key==="OL"){
       const sep=value.indexOf(",");if(sep<0)continue;
       const row=Number(value.slice(0,sep));
-      if(Number.isInteger(row)&&row>=0&&row<=24){current.rows[row]=decodeRow(value.slice(sep+1));current.hasRows=true;}
+      if(Number.isInteger(row)&&row>=0&&row<=24){current.rows[row]=decodeRow(value.slice(sep+1));if(row===0)current.header=decodeRow(value.slice(sep+1),null);current.hasRows=true;}
       else if(row>=25)current.enhanced=true;
     }
   }
