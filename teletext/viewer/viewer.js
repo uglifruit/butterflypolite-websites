@@ -36,7 +36,7 @@ function tick(){
  }
  updateHeader();
 }
-function startCarousel(){clearInterval(cycleTimer);refreshCarousel();cycleTimer=setInterval(tick,Math.max(180,Math.min(450,Math.round(6000/carousel.length))));}
+function startCarousel(){clearInterval(cycleTimer);refreshCarousel();cycleTimer=setInterval(tick,Math.max(40,Math.min(100,Math.round(3000/carousel.length))));}
 
 const demo=[
 "\x06ANDY JENKINSON       ART SERVICE",
