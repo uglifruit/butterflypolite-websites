@@ -1,0 +1,20 @@
+DE,System status for VBIT
+DS,inserter
+SP,D:\MB-Teletext-teletext\P279-SYSTEMINFO.tti
+PN,27900
+SC,0000
+PS,8000
+CT,8,T
+RE,0
+OL,0,XXXXXXXXD]CTeletext G\%%# %%a%dC%H:%M:%S
+OL,2,M]A SYSTEM STATUS                       
+OL,3, status                                 
+OL,4, Network    : %%%%%%%%%%%%%%n           
+OL,5, Temperature: %%%T'C                    
+OL,6, Time/date  : %%%%%%%%%%%%timedate      
+OL,10, If you just get a code that looks like 
+OL,11, % % % T                                
+OL,12, then your VBIT is not up to date       
+OL,13, or it simply isn't working yet.        
+OL,15, See if you need heatsinks.             
+FL,100,100,100,100,8ff,100

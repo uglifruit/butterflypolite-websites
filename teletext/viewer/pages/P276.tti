@@ -1,0 +1,34 @@
+DE,edit-tf
+DS,inserter
+SP,D:\MB-Teletext-teletext\P276.tti
+PN,27600
+SC,0000
+PS,8000
+CT,8,T
+RE,0
+OL,0,XXXXXXXXD]CTeletext G\%%# %%a%dC%H:%M:%S
+OL,1,A S`pp0`pp0`pp0`pp0`pp0`pp0`pp0`pp0     
+OL,2,T]Sj4h5j!&5j 5j!&5j1b5j!&5j0a5j1b5     
+OL,3,T]Sj5j5j0.5j0o5j0.5ju*5j0.5j!65ju*5     
+OL,4, S "##!"##!"##!"##!"##!"##!"##!"##!     
+OL,5,FMThe Teletext System   GThen and Now   
+OL,6,G                     (Thenamn          
+OL,7,G                                       
+OL,8,GDesigned in 1971, and launched in Sept 
+OL,9,G1974,ETeletextGis a means of sending a 
+OL,10,Gpages of information to a VBI decoder  
+OL,11,Gequipped television.  The signal is    
+OL,12,Gsend by use of one of theE'Vertical    
+OL,13,EBlanking Interval'Glines between the   
+OL,14,Gframes that make us a TV image.  The   
+OL,15,Gfirst test transmissions were in 1973  
+OL,16,Gand the system continued in the UK     
+OL,17,Guntil 2012 when the UK adopted a fully 
+OL,18,Gdigital broadcast system.              
+OL,19,F                                       
+OL,20,GThis system uses a hacked Raspberry PI 
+OL,21,GTeletext server inserting custom pages 
+OL,22,Ginto a compisite PAL video signal for  
+OL,23,Ga suitable television to decode.       
+OL,24,A                          F < Colours >
+FL,275,270,270,277,8ff,270

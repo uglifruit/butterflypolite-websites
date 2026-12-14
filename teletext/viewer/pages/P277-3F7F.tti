@@ -1,0 +1,33 @@
+DE,
+DS,inserter
+SP,D:\MB-Teletext-teletext\P277-3F7F.tti
+PN,27707
+SC,0000
+PS,8000
+CT,8,T
+RE,0
+OL,0,        D]CTeletext G\%%# %%a%dC%H:%M:%S
+OL,1,                       TjC>GTELETEXTC<T5
+OL,2,   GBIT 0 (ARedG)      TjG3 BIT COLOURT5
+OL,3,Q~}\T),,,,,,,,,,,,& 
+OL,4,Q] G                   \                
+OL,5,Q]G001     U~]       T]                
+OL,6,Q]         U]G101    T]       00       
+OL,7,Q]U]        T]        00      
+OL,8,Q]U]        T]                
+OL,9,Q]S~]W]        V]T"
+OL,10,Q] S]D011   W]        V]T
+OL,11,Q] S]W]D 111   V]T]    
+OL,12,Qo]S]W]        V]T]  G100     
+OL,13,   R]V]          ]T
+OL,14,   R]      ]V]D   110    T]             
+OL,15,   R]      ]Vo]         ]T]             
+OL,16,   R] D010                \   GBIT 2    
+OL,17,   Ro?   G(DBlueG)  
+OL,18,         BIT 1 (BGreenG)                
+OL,20,G000 : 0 = BLACK G G100 : 4 = BLUE   D 
+OL,21,G001 : 1 = RED   AG101 : 5 = MAGENTAE 
+OL,22,G010 : 2 = GREEN BG110 : 6 = CYAN   F 
+OL,23,G011 : 3 = YELLOWCG111 : 7 = WHITE  G 
+OL,24,A< Teletext >                 F< Andy > 
+FL,276,270,270,278,270,270
