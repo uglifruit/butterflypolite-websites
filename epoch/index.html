@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voltage Epochs | Andy Jenkinson</title>
+    <title>Voltage Epochs — performance and sound art | Andy Jenkinson</title>
+    <meta name="description" content="Voltage Epochs: a performance and sound-art project exploring ZX Spectrum timing, analogue synthesis, AM radio transmission and modern emulation.">
     <style>
         :root {
             --bg-color: #0a0a0a;
@@ -131,7 +132,7 @@
 <nav class="migration-nav" aria-label="Site navigation"><a href="../">Home</a><a href="../andy/">Portfolio</a><a href="../arts/">Installations</a><a href="../teletext/">Teletext</a><a href="../articles/">Articles</a><a href="../voltagemediation/">Research</a></nav>
     <header>
         <h1>Voltage Epochs</h1>
-        <p><strong>Applicant:</strong> Andy Jenkinson | Composer, Sound Artist & Educator</p>
+        <p>Performance and sound-art research by Andy Jenkinson</p>
         <div class="nav-links">
             <a href="../andy/">Profile</a>
             <a href="../arts/">Artworks & Exhibitions</a>
@@ -139,101 +140,36 @@
         </div>
     </header>
 
-    <!-- Hero Image Placeholder (Modular Synth) -->
-    <img class="hero-image" src="1.jpg" alt="Andy Jenkinson, ZX Spectru,">
+    <!-- Performance documentation -->
+    <img class="hero-image" src="1.jpg" alt="Sound-art installation with original ZX Spectrum hardware">
 
     <section id="project-description">
-        <h2>Project Description</h2>
-        <p>My practice treats computational timing and raw code execution as physical, sculptural materials. For the CTM 2027 "In Listening" commission, I propose <strong>Voltage Epochs</strong>, a performance exploring how computational logic degrades and transforms when forced across different media of time. Aligning directly with the festival’s <em>Process...ing</em> theme, this work creates a localized dialogue between original 1980s silicon, volatile RF transmission, and modern digital emulation.</p>
-        
-        <p>The performance functions as a cross-generational hardware loop. An original 1982 Sinclair ZX Spectrum, running my custom assembly code, acts as the origin point, generating live 1-bit audio, pulse signals, and control tones. These signals are routed into an analogue Eurorack system and fed into a Music Thing Modular Workshop Computer running (an adaptation of) the 'AM Coupler' firmware. This module encodes the 1982 logic into a short-range AM radio broadcast.</p>
-
-        <p>The physical space of the stage acts as the primary signal processor. Tuned AM receivers capture this localized broadcast and route the newly degraded signal back into a Eurorack environment. This received signal triggers a second Workshop Computer - this one running my custom 'ZX' program card - a modern ZX Spectrum emulator running on an RP2040 microcontroller.</p>
-
-        <p>This modern interpretation ingests the degraded AM signal and generates related musical responses in real time. The interplay between the source material (late 1970s analogue filters, 1982 microcomputing, AM broadcast) and the received modern interpretation (an emulator within a 2026 digital module) illustrates a signal being played across epochs.</p>
-        
+        <h2>About Voltage Epochs</h2>
+        <p><strong>Voltage Epochs</strong> is an evolving live performance and sound-art project concerned with what happens when signals cross between generations of technology. It brings together original microcomputer sound, analogue modular synthesis, short-range radio and contemporary embedded computing. Rather than treating older machines as sources to be faithfully reproduced, the work asks how their particular timing, limitations and instabilities can become compositional materials.</p>
+        <p>At the centre of the project is an original Sinclair ZX Spectrum running custom Z80 assembly code. Its live 1-bit audio, pulses and control signals enter an analogue Eurorack environment, where they can shape and be shaped by filters, modulation and other circuitry.</p>
+        <p>A Music Thing Modular Workshop Computer, running an adaptation of AM Coupler firmware, provides one route into short-range AM transmission. Receivers pick up the signal in the performance space; tuning, interference, movement and distance can all affect what returns. A second Workshop Computer running my <a href="https://github.com/uglifruit/WorkshopZX">ZX Spectrum emulator</a> offers a contemporary counterpart to the original machine, interpreting and responding to the received signal.</p>
+        <p>This is not a reconstruction of a single historical sound. Each stage introduces its own behaviour: software timing becomes voltage, voltage becomes radio, and radio becomes input to another computer. The resulting exchanges allow recognisable patterns to drift, fragment and re-form. The project can take the form of an improvised performance, a site-responsive installation or a recorded/radio work, according to the space and context.</p>
         <div class="media-grid">
-            <div>
-                
-                    <img src="3.jpg" alt="Performing on Original 1982 Sinclair ZX Spectrum2">
-                
-                <div class="image-caption">Performing on ZX Spectrums</div>
-            </div>
-            <div>
-                
-                    <img src="2.jpg" alt="Andy, Lecture, LCB Gallery">
-                
-                <div class="image-caption">Illustrated Lecture 2025</div>
-            </div>
+            <div><img src="3.jpg" alt="Live electronic performance using original ZX Spectrum hardware"><div class="image-caption">Performing with original ZX Spectrum hardware</div></div>
+            <div><img src="2.jpg" alt="Illustrated artist talk at LCB Depot"><div class="image-caption">Illustrated lecture, 2025</div></div>
         </div>
     </section>
 
-    <section id="components">
-        <h3>The Live Festival Component</h3>
-        <p>The stage performance in Berlin is the physical manipulation of this highly unstable timeline. By interfering with the AM loop, the performer alters how the 2026 emulator perceives the 1982 original. The friction, static, and interference introduced by the physical space highlight the tension between pristine modern emulation and the harsh, imperfect reality of vintage hardware transmission.</p>
-
-        <h3>The Radio Broadcast Component (Deutschlandfunk Kultur)</h3>
-        <p>The national radio broadcast expands this localized AM loop into a macro transmission. By broadcasting the resulting dialogue between the 1982 hardware and its 2026 emulator over public radio, the project scales the concept of "time-shifted processing" to a national audience, presenting a dense, rhythmic transmission that blurs the line between historical data and contemporary electronic composition.</p>
-    </section>
-
-    <section id="budget">
-        <h2>Rough Budget (Total: €6,000)</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Category</th>
-                    <th>Amount</th>
-                    <th>Description</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Artist Fee</td>
-                    <td>€2,500</td>
-                    <td>Compensation for project development, embedded C++ / Z80 assembly programming, composition, and performance.</td>
-                </tr>
-                <tr>
-                    <td>Materials & Hardware Fabrication</td>
-                    <td>€1,500</td>
-                    <td>Procurement of localized AM transmitters/receivers, specialized Eurorack enclosures, 2x Workshop Computer modules, and maintenance/refurbishment of original ZX Spectrum hardware.</td>
-                </tr>
-                <tr>
-                    <td>Travel & Accommodation</td>
-                    <td>€1,000</td>
-                    <td>Return travel from Leicester, UK to Berlin, Germany, plus local accommodation during the festival and rehearsal period.</td>
-                </tr>
-                <tr>
-                    <td>Logistics, Freight & Contingency</td>
-                    <td>€1,000</td>
-                    <td>Specialized shipping and insurance for heavy/fragile vintage hardware and Eurorack systems, plus contingency for live electronics troubleshooting.</td>
-                </tr>
-            </tbody>
-        </table>
+    <section id="approach">
+        <h2>Performance Approach</h2>
+        <p>Voltage Epochs is built around a live feedback relationship between different technologies, not a fixed playback sequence. Changes to patching, radio reception, physical position and code affect the material in real time. The audience can hear the distance between apparently exact digital instructions and the less predictable physical systems that carry them.</p>
+        <h3>Live performance</h3>
+        <p>In a performance setting the instruments and radio pathway remain visible and actively manipulated. A ZX Spectrum, Eurorack synthesizer and embedded Workshop Computers form a chain of generation, transmission, reception and response. The exact configuration can adapt to a venue and to the particular material being explored.</p>
+        <h3>Radio and recorded presentation</h3>
+        <p>The project also lends itself to radio and fixed-media forms. AM transmission is not simply a means of distributing an audio signal: tuning, loss, interference and the act of receiving can all contribute to the composition. A broadcast or recording can present the exchange between old and new systems without requiring the full performance apparatus in front of the listener.</p>
+        <h3>Development</h3>
+        <p>The project is developed through experiments in Z80 programming, analogue signal processing, RF transmission and embedded emulation. Particular arrangements of instruments, transmission methods and presentation formats may change as the work develops.</p>
     </section>
 
     <section id="technical-requirements">
-        <h2>Technical Requirements</h2>
-        
-        <h3>Staging & Space Requirements</h3>
-        <ul>
-            <li>A sturdy performance table or desk (approx. 2m x 1m) to hold a 6U/9U Eurorack system, a Sinclair ZX Spectrum, and the localized AM transmitter/receiver hardware.</li>
-            <li>Space around the table for the performer to move, as physical proximity to the AM loop is used to deliberately interfere with the signal transmission between the two hardware epochs.</li>
-        </ul>
-
-        <h3>Equipment Provided by Artist</h3>
-        <ul>
-            <li>Original Sinclair ZX Spectrum (1982) and custom interfaces.</li>
-            <li>Custom Eurorack modular synthesizer system featuring 2x Music Thing Modular Workshop Computers (one for AM encoding, one running the '61 ZX' emulator).</li>
-            <li>Short-range micro AM transmitter and localized AM receiver loop.</li>
-            <li>All necessary patch cables and localized power distribution for the artist's hardware.</li>
-        </ul>
-
-        <h3>Equipment Needed from Venue / CTM</h3>
-        <ul>
-            <li><strong>Audio:</strong> High-quality stereo PA system with subwoofers (capable of handling harsh 1-bit square waves, AM static, and low-frequency voltage fluctuations).</li>
-            <li><strong>Connectivity:</strong> 2x DI boxes for the main stereo output from the Eurorack system to the front-of-house mixer, plus a dedicated routing feed for the Deutschlandfunk Kultur radio broadcast.</li>
-            <li><strong>Power:</strong> Stable 230V mains power supply at the performance table (min. 4x EU Schuko sockets). The artist will provide necessary UK-to-EU power adapters for vintage hardware.</li>
-        </ul>
+        <h2>Technical Outline</h2>
+        <p>For a live presentation the core setup includes an original ZX Spectrum with custom interfaces, a Eurorack modular system, Workshop Computer modules and a local AM transmitter/receiver path. The radio link is short-range and conceived as an element of the performance itself.</p>
+        <p>A typical venue setup would provide a stable performance table, safe mains power and a suitable stereo PA or audio interface, with DI connections as appropriate. The detailed stage plot, radio arrangements and channel list can be agreed for the venue. Radio transmission will be configured to comply with applicable local regulations.</p>
     </section>
 
     <section id="cv">
