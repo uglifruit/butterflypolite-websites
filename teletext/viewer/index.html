@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Teletext receiver — Andy Jenkinson</title><link rel="stylesheet" href="style.css"></head>
-<body><main id="receiver"><header><h1>ANDY JENKINSON / TELETEXT</h1><div id="readout" aria-live="polite">P100</div></header>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Machina Bristronica 2025 — Teletext installation | Andy Jenkinson</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="receiver"><nav class="site-nav" aria-label="Main website"><a href="/">← Back to AndyJenkinson.com</a></nav><header><h1>ANDY JENKINSON / TELETEXT</h1><div id="readout" aria-live="polite">P100</div></header>
 <div id="screen" role="img" aria-label="Teletext page"></div>
 <p id="status" role="status">Loading receiver…</p>
 <div class="controls"><section class="keypad" aria-label="Page number keypad">
@@ -10,5 +10,13 @@
 <div class="actions"><button id="index">Index 100</button><button id="prev">Page −</button><button id="next">Page +</button><button id="random">Random</button><button id="subprev">Sub −</button><button id="subnext">Sub +</button><button id="reveal" aria-pressed="false">Reveal</button><button id="fullscreen">Fullscreen</button></div>
 <label>Available pages <select id="catalog"><option value="100">100</option></select></label><a id="download" hidden>Download TTI</a>
 </section></div>
-<footer>Type three digits and wait for the broadcast cycle, or use Fastext. <a href="README.md">Source and credits</a>.</footer><noscript>JavaScript is required to decode teletext.</noscript></main>
+<section class="installation" aria-labelledby="installation-title">
+<h2 id="installation-title">Machina Bristronica 2025</h2>
+<p>This is an interactive online version of my Teletext installation at Machina Bristronica 2025. The original installation used a CRT television to provide an interactive ‘What’s On’ guide to the weekend’s events, alongside a showcase of around 150 pieces of my Teletext art for visitors to explore.</p>
+<p>Explore the original pages using the numbered keypad or the coloured Fastext buttons, just as you would on a Teletext-enabled television. The receiver simulates the rolling page counter of a broadcast service.</p>
+<div class="installation-photos">
+<figure><a href="machina-installation.jpg"><img src="machina-installation.jpg" alt="Visitors seated in front of the Teletext installation at Machina Bristronica 2025" width="1400" height="1038" loading="lazy" onerror="this.closest('figure').hidden=true"></a><figcaption>The installation in situ at Machina Bristronica 2025.</figcaption></figure>
+<figure><a href="machina-teletext.jpg"><img src="machina-teletext.jpg" alt="The original CRT television displaying the Machina Bristronica What’s On index, page 250" width="1400" height="1038" loading="lazy" onerror="this.closest('figure').hidden=true"></a><figcaption>Page 250: the interactive ‘What’s On’ guide.</figcaption></figure>
+</div></section>
+<footer><a href="/">Back to main website</a> · Type three digits and wait for the broadcast cycle, or use Fastext. <a href="README.md">Source and credits</a>.</footer><noscript>JavaScript is required to decode teletext.</noscript></main>
 <script type="module" src="viewer.js"></script></body></html>
