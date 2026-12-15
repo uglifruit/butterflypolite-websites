@@ -172,8 +172,11 @@ $("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await docume
 window.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(/^\d$/.test(e.key)||e.key==="Escape"){e.preventDefault();key(e.key==="Escape"?"Clear":e.key);}else if(e.key==="ArrowLeft"){e.preventDefault();step(-1);}else if(e.key==="ArrowRight"){e.preventDefault();step(1);}});
 window.addEventListener("hashchange",()=>tune(location.hash.slice(1)||"100",false));
 try{
- const {Teletext}=await import("https://cdn.jsdelivr.net/npm/@techandsoftware/teletext@0.14.0/dist/teletext.min.js");
- display=Teletext();display.addTo("#screen");display.setDefaultG0Charset("g0_latin__english");display.setFont("AJTeletext");
+ const {Teletext,Level}=await import("https://cdn.jsdelivr.net/npm/@techandsoftware/teletext@0.14.0/dist/teletext.min.js");
+ display=Teletext();display.addTo("#screen");
+ // Level 1.5 enables black alpha (0x00) and black mosaic (0x10).
+ display.setLevel(Level[1.5]);
+ display.setDefaultG0Charset("g0_latin__english");display.setFont("AJTeletext");
  if(document.fonts){await document.fonts.load("16px AJTeletext").catch(()=>{});}
  setInterval(updateHeader,250);
  const start=location.hash.slice(1).toUpperCase();tune(valid(start)?start:"100",false);await discover();
