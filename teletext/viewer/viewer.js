@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
-import {parseTTI} from "./tti.js";
+import {parseTTI} from "./tti.js?v=level15-2";
 const $=id=>document.getElementById(id);
 const pages=new Map(), files=new Map();
 const valid=n=>/^[1-8][0-9A-F]{2}$/.test(n);
@@ -177,6 +177,7 @@ try{
  // Level 1.5 enables black alpha (0x00) and black mosaic (0x10).
  display.setLevel(Level[1.5]);
  display.setDefaultG0Charset("g0_latin__english");display.setFont("AJTeletext");
+ $("receiver-version").textContent="Level 1.5 · r2";
  if(document.fonts){await document.fonts.load("16px AJTeletext").catch(()=>{});}
  setInterval(updateHeader,250);
  const start=location.hash.slice(1).toUpperCase();tune(valid(start)?start:"100",false);await discover();

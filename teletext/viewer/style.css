@@ -2,3 +2,6 @@
 @font-face{font-family:AJTeletext;src:url('https://cdn.jsdelivr.net/npm/@techandsoftware/teletext-fonts@1.0.0/bedstead.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}#readout{font:22px AJTeletext,monospace}#screen{font-family:AJTeletext,monospace}
 
 .site-nav{margin-bottom:8px;font-size:.9rem}.installation{border-top:1px solid #444;margin-top:28px;padding-top:18px;line-height:1.55}.installation h2{font-size:1.35rem;margin:0 0 10px}.installation p{max-width:72ch;color:#ddd}.installation-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.installation-photos figure{margin:0;min-width:0}.installation-photos img{display:block;width:100%;height:auto;border-radius:3px}.installation-photos figcaption{font-size:.85rem;color:#bbb;margin-top:6px}.installation-photos:not(:has(figure:not([hidden]))){display:none}@media(max-width:560px){.installation-photos{grid-template-columns:1fr}}
+
+/* Preserve the transmitted palette, including black ink, in browser colour overrides. */
+#screen,#screen svg{color-scheme:only light;forced-color-adjust:none}

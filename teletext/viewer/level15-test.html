@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Level 1.5 ink test</title><link rel="stylesheet" href="style.css?v=level15-2"></head>
+<body><main><nav><a href="./?v=level15-2#401">Back to receiver — page 401</a></nav><h1>Level 1.5 ink test · r2</h1><p>The screen below should show black lettering on white, black mosaics on yellow and black mosaics on red. Row 10 is copied directly from artwork page 401.</p><div id="screen" role="img" aria-label="Level 1.5 black ink test"></div><p id="status" role="status">Loading…</p><script type="module">
+import {Teletext,Level} from "https://cdn.jsdelivr.net/npm/@techandsoftware/teletext@0.14.0/dist/teletext.min.js";
+import {parseTTI} from "./tti.js?v=level15-2";
+const status=document.getElementById("status");
+try {
+ const display=Teletext();display.addTo("#screen");display.setLevel(Level[1.5]);display.setDefaultG0Charset("g0_latin__english");display.setFont("AJTeletext");
+ const rows=Array(25).fill("");
+ rows[0]="\x06LEVEL 1.5 BLACK INK TEST";
+ rows[2]="\x07\x1d\x00 BLACK TEXT ON WHITE ";
+ rows[4]="\x03\x1d\x10"+String.fromCharCode(127).repeat(8)+"    "+String.fromCharCode(127).repeat(8);
+ rows[6]="\x01\x1d\x10"+String.fromCharCode(127).repeat(8)+"    "+String.fromCharCode(127).repeat(8);
+ rows[8]="\x07ORIGINAL PAGE 401 / ROW 10";
+ let artworkLoaded=false;
+ try {const r=await fetch("pages/P401-3F7F.tti",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);const p=parseTTI(new Uint8Array(await r.arrayBuffer()))[0];if(p){rows[10]=p.rows[10];artworkLoaded=true;}}catch{}
+ display.setPageRows(rows);
+ const blackText=[...document.querySelectorAll("#screen svg text[fill='#000']")].filter(e=>e.textContent.trim()).map(e=>e.textContent).join("");
+ const blackMosaics=document.querySelectorAll("#screen svg use[fill='#000']").length;
+ status.textContent="SVG check: "+(blackText.includes("BLACKTEXTONWHITE")?"black text present":"check black text visually")+"; "+blackMosaics+" black mosaic shapes. "+(artworkLoaded?"Original row 401 loaded.":"Original row unavailable.");
+} catch(e){status.textContent="Test failed: "+e.message;}
+</script></main></body></html>
