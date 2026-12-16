@@ -1,0 +1,6 @@
+# Andy Jenkinson — public portfolio and artwork
+# Search engines and AI crawlers are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://andyjenkinson.com/sitemap.xml
