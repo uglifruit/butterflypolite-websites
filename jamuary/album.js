@@ -23,7 +23,7 @@ $('next').onclick=()=>go(current+1,!audio.paused);
 audio.onended=()=>{if(current<20)go(current+1,true,false)};
 audio.onplaying=()=>statusText.textContent='';
 audio.onerror=()=>{if(audio.hasAttribute('src'))statusText.textContent='This recording is unavailable. Please try again later.'};
-function route(){let i=pages.findIndex(p=>p.id===location.hash.slice(1));if(i!==-1)select(i,false,true);else if(current<0)select(0)}
+function route(){if(location.hash==="#bath-attack")history.replaceState(null,"","#math-attack");let i=pages.findIndex(p=>p.id===location.hash.slice(1));if(i!==-1)select(i,false,true);else if(current<0)select(0)}
 route();window.addEventListener('hashchange',route);
 $('start').onclick=e=>{e.preventDefault();go(0,true)};
 // In booklet order. Animated Turing is labelled Animated Turning on disk.
@@ -38,12 +38,12 @@ const recordings=[
   "Jamuary 10th - Swung Low.MP3",
   "Jamuary 11th - Ambient Rings Of Saturn.mp3",
   "Jamuary 12th - Hawkins Things.mp3",
-  "Jamuary 14th - Bath Attack.mp3",
+  "Jamuary 14th - Math Attack.mp3",
   "Jamuary 15th - Bouncing Outside.mp3",
   "Jamuary 16th - Prime C Shanty.mp3",
   "Jamuary 17th - Filling the Grid.mp3",
   "Jamuary 18th - Clangers Sci Fi.mp3",
-  "Jamuary 24th - Animated Turning.mp3",
+  "Jamuary 19th - Animated Turning.mp3",
   "Jamuary 25th - Arabian Knights.mp3",
   "Jamuary 26th - Beauty And The Bleeps.mp3",
   "Jamuary 28th - Planes Grains and Automobiles.mp3",
