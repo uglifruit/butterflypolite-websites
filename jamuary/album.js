@@ -26,25 +26,40 @@ audio.onerror=()=>{if(audio.hasAttribute('src'))statusText.textContent='This rec
 function route(){let i=pages.findIndex(p=>p.id===location.hash.slice(1));if(i!==-1)select(i,false,true);else if(current<0)select(0)}
 route();window.addEventListener('hashchange',route);
 $('start').onclick=e=>{e.preventDefault();go(0,true)};
-const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-function match(names){
- const norm=names.map(n=>clean(n.replace(/\.mp3$/i,'')));
- const hits=pages.map(p=>{
- const key=clean(p.id),short=key.replace(/7513|modularandpiano/g,'');
- const matches=norm.flatMap((n,j)=>n.includes(short)?[j]:[]);
- return matches.length===1?matches[0]:-1});
- return hits.map(j=>j>=0&&hits.indexOf(j)===hits.lastIndexOf(j)?names[j]:null)
-}
+// In booklet order. Animated Turing is labelled Animated Turning on disk.
+const recordings=[
+  "Jamuary 02nd - Signal to Noise 7-5-13.MP3",
+  "Jamuary 03rd - Modular vs Ableton.mp3",
+  "Jamuary 04th - Unresolution, Modular and Piano.mp3",
+  "Jamuary 05th - Ambient Grains.mp3",
+  "Jamuary 07th - Reggae Lord.MP3",
+  "Jamuary 08th - Open Hand.MP3",
+  "Jamuary 09th - Count Me Out.mp3",
+  "Jamuary 10th - Swung Low.MP3",
+  "Jamuary 11th - Ambient Rings Of Saturn.mp3",
+  "Jamuary 12th - Hawkins Things.mp3",
+  "Jamuary 14th - Bath Attack.mp3",
+  "Jamuary 15th - Bouncing Outside.mp3",
+  "Jamuary 16th - Prime C Shanty.mp3",
+  "Jamuary 17th - Filling the Grid.mp3",
+  "Jamuary 18th - Clangers Sci Fi.mp3",
+  "Jamuary 24th - Animated Turning.mp3",
+  "Jamuary 25th - Arabian Knights.mp3",
+  "Jamuary 26th - Beauty And The Bleeps.mp3",
+  "Jamuary 28th - Planes Grains and Automobiles.mp3",
+  "Jamuary 29th - Underneath The Spreading Chestnut Bleep.mp3",
+  "Jamuary 30th - Bop.mp3"
+];
 async function available(url){try{let r=await fetch(url,{method:'HEAD'});return r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')}catch{return false}}
 async function init(){
  await Promise.all(pdfs.map(async a=>a.hidden=!(await available(a.href))));
- try{
- let r=await fetch('https://api.github.com/repos/uglifruit/butterflypolite-websites/contents/jamuary/audio?ref=pages-preview');
- if(!r.ok)throw Error();
- const names=(await r.json()).filter(f=>f.type==='file'&&/\.mp3$/i.test(f.name)).map(f=>f.name);
- match(names).forEach((n,i)=>{if(n)files[i]='audio/'+encodeURIComponent(n)});
- }catch{statusText.textContent='Could not load the audio list. Please refresh to retry.'}
+ await Promise.all(recordings.map(async (name,i)=>{
+   const url='audio/'+encodeURIComponent(name);
+   if(await available(url))files[i]=url;
+ }));
  if(files[current])select(current);
+ else statusText.textContent='This recording is not yet available.';
+
  if(files[0])$('start').textContent='Play album';
  const ready=files.every(Boolean);
  zip.hidden=!ready;
