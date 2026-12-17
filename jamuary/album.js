@@ -26,7 +26,7 @@ audio.onerror=()=>{if(audio.hasAttribute('src'))statusText.textContent='This rec
 function route(){if(location.hash==="#bath-attack")history.replaceState(null,"","#math-attack");let i=pages.findIndex(p=>p.id===location.hash.slice(1));if(i!==-1)select(i,false,true);else if(current<0)select(0)}
 route();window.addEventListener('hashchange',route);
 $('start').onclick=e=>{e.preventDefault();go(0,true)};
-// In booklet order. Animated Turing is labelled Animated Turning on disk.
+// In booklet order.
 const recordings=[
   "Jamuary 02nd - Signal to Noise 7-5-13.MP3",
   "Jamuary 03rd - Modular vs Ableton.mp3",
@@ -43,7 +43,7 @@ const recordings=[
   "Jamuary 16th - Prime C Shanty.mp3",
   "Jamuary 17th - Filling the Grid.mp3",
   "Jamuary 18th - Clangers Sci Fi.mp3",
-  "Jamuary 19th - Animated Turning.mp3",
+  "Jamuary 19th - Animated Turing.mp3",
   "Jamuary 25th - Arabian Knights.mp3",
   "Jamuary 26th - Beauty And The Bleeps.mp3",
   "Jamuary 28th - Planes Grains and Automobiles.mp3",
