@@ -61,6 +61,14 @@ summary::-webkit-details-marker{display:none}
 #mess details figcaption{margin-top:8px}
 #mess details p{color:inherit}
 @media(max-width:760px){#mess summary{gap:6px;font-size:16px}}
+ .videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.videos figure{display:flex;flex-direction:column;max-width:none;margin:0;background:#172951;border:1px solid #405886}
+.videos iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#080e20}
+.videos figcaption{padding:20px;display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.videos h3{font-size:clamp(26px,3vw,34px);margin:0}
+.videos p{margin:8px 0 20px}
+.videos a{margin-top:auto;color:#ffea52;font:14px monospace}
+@media(max-width:760px){.videos{grid-template-columns:1fr}}
 </style></head><body><main>
 <header><span>Leicester, UK</span><span>Band archive</span></header>
 <section class="hero">
@@ -167,14 +175,25 @@ summary::-webkit-details-marker{display:none}
 <p>Jon Wilson (guitar), Dan Fowler (percussion), Kerry Newton/Jenkinson (violin and flute) and Kate Brennan (violin) often joined us on stage and on recordings, along with occasional guests.</p>
 <p>Andy Jenkinson wrote and recorded the songs.</p></div>
 <div><blockquote>“Sarah Marshall blends her beautiful voice with slightly skewed lyrics and delicately arranged melodies that hang in the air like perfume, whilst the band juggle glockenspiel, strings, flute, percussion and acoustic trickery to create classy, intelligent, frail and melancholy pieces. See them and be charmed.”</blockquote></div></section>
-<section class="pair"><div><h2>A couple of oddities</h2>
-<p><a href="https://www.youtube.com/watch?v=4uBMdSoqyE0">Am I God? ↗</a><br>A rare ButterflyPolite pop video.</p>
-<p><a href="https://www.youtube.com/watch?v=1FDCV_aRCU0">Pure Imagination ↗</a><br>A rare cover version, from <em>Willy Wonka &amp; the Chocolate Factory</em>.</p></div>
+<section id="oddities"><h2>A couple of oddities</h2>
+<div class="videos">
+<figure>
+<iframe src="https://www.youtube-nocookie.com/embed/4uBMdSoqyE0" title="ButterflyPolite — Am I God?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<figcaption><h3>Am I God?</h3><p>A rare ButterflyPolite pop video.</p>
+<a href="https://www.youtube.com/watch?v=4uBMdSoqyE0">Watch on YouTube ↗</a></figcaption>
+</figure>
+<figure>
+<iframe src="https://www.youtube-nocookie.com/embed/1FDCV_aRCU0" title="ButterflyPolite — Pure Imagination" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<figcaption><h3>Pure Imagination</h3><p>A rare cover version, from <em>Willy Wonka &amp; the Chocolate Factory</em>.</p>
+<a href="https://www.youtube.com/watch?v=1FDCV_aRCU0">Watch on YouTube ↗</a></figcaption>
+</figure>
+</div></section>
+<section class="pair">
 <div><h2>Festivals and radio</h2>
 <p>We played Summer Sundae, Greenbelt, Abbey Park and Riverside festivals, and performed live on BBC Radio 6 Music and BBC Radio Leicester.</p>
-<blockquote>“…the beauteous <strong>Butterfly Polite</strong> who created a stunning yet chilled atmosphere while the sun shone on Abbey Park”</blockquote>
+
 <p>At 9.45 on a Saturday evening in 2006 we took our seats on Stage 2 at Greenbelt and played songs from <em>The Mess We Made</em>. There’s still <a href="https://www.crossrhythms.co.uk/articles/music/Greenbelt_06__The_Music_Reviews/23527/p3/">a review of the gig</a> online.</p>
-<p>The London Philharmonia Orchestra even recorded a version of our song <em>Men with Toys</em>!</p></div></section>
+<p>The London Philharmonia Orchestra even recorded a version of our song <em>Men with Toys</em>!</p></div><blockquote>“…the beauteous <strong>Butterfly Polite</strong> who created a stunning yet chilled atmosphere while the sun shone on Abbey Park”</blockquote></section>
 <footer><span>ButterflyPolite</span><span>Andy Jenkinson</span></footer></main>
 <script>
 const covers = [...document.querySelectorAll('.grid a')];
