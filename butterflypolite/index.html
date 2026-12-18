@@ -2,20 +2,21 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ButterflyPolite · Band archive</title><meta name="description" content="ButterflyPolite. The Leicester band’s five releases, sleeve artwork, track listings and videos.">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#f3eddb;background:#1d1925;font:18px/1.6 Georgia,serif}
+*{box-sizing:border-box}body{margin:0;color:#f3eddb;background:#101b3c;font:18px/1.6 Georgia,serif}
 main{max-width:1170px;margin:auto;padding:clamp(20px,5vw,60px)}header,footer,.button,h2,small{font:normal 13px/1.5 'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase}
-header,footer{display:flex;justify-content:space-between;gap:16px;color:#c8bbd8;padding:16px 0}header{border-bottom:1px solid #77677a}
-.hero{position:relative;isolation:isolate;padding:5% 0}.wings{position:absolute;right:0;top:9%;width:40%;aspect-ratio:1;transform:rotate(18deg);z-index:-1}
-.wings i{position:absolute;width:49%;height:49%;border-radius:12% 88% 7% 93%;background:repeating-radial-gradient(ellipse at bottom right,#e79370 0 2px,transparent 3px 10px),linear-gradient(125deg,#eeb29b,#8c5477 65%,transparent)}
-.wings i:nth-child(2){right:0;transform:scaleX(-1)}.wings i:nth-child(3),.wings i:nth-child(4){top:51%;width:37%;height:38%;left:12%;transform:scaleY(-1);filter:hue-rotate(-50deg)}.wings i:nth-child(4){left:51%;transform:scale(-1)}
-h1{font:normal clamp(70px,12vw,136px)/.86 Georgia,serif;letter-spacing:-.065em;margin:0 0 .3em}h1 em{color:#edaa8d;display:block}p{max-width:46ch}.hero p{width:52%}a{color:inherit;text-underline-offset:5px}.button{display:inline-block;background:#efad91;color:#211725;padding:15px 22px;margin:10px 0;text-decoration:none;font-weight:bold}a:hover,a:focus-visible{color:#fff;background:#794962}h2{color:#edaa8d;margin:0 0 16px}
+header,footer{display:flex;justify-content:space-between;gap:16px;color:#bfd8f8;padding:16px 0}header{border-bottom:1px solid #405886}
+.hero{display:grid;grid-template-columns:60% 36%;gap:4%;align-items:center;padding:32px 0}
+.logo{width:100%;grid-column:2;grid-row:1;display:block}
+h1{font:bold min(5.7vw,67px)/1.15 'Courier New',Courier,monospace;letter-spacing:-.03em;margin:0;color:#83daff}
+h1 span{color:#4bb8ee}
+p{max-width:46ch}a{color:inherit;text-underline-offset:5px}.button{display:inline-block;background:#ffea52;color:#101b3c;padding:15px 22px;margin:10px 0;text-decoration:none;font-weight:bold}a:hover,a:focus-visible{color:#fff;background:#304e96}h2{color:#69ceff;margin:0 0 16px}
 nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font:15px monospace}
-section:not(.hero),footer{border-top:1px solid #77677a;padding:32px 0}
+section:not(.hero),footer{border-top:1px solid #405886;padding:32px 0}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .grid a{text-decoration:none;line-height:1.18;padding-bottom:10px;border-bottom:3px solid transparent}
-.grid a[aria-current]{border-color:#efad91}
+.grid a[aria-current]{border-color:#ffea52}
 .grid img{display:block;width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:13px;box-shadow:0 6px 16px #100c18}
-small{display:block;color:#e3bba8;font-size:11px;margin:6px 0}
+small{display:block;color:#92d6ff;font-size:11px;margin:6px 0}
 article,.pair{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:start}
 article{padding:36px 0}
 article[hidden]{display:none}
@@ -24,30 +25,39 @@ figure img{width:100%;display:block}
 aside{display:flex;gap:12px;margin-top:14px}
 aside a{width:30%;font:13px/2 monospace}
 h3,blockquote{font:normal clamp(28px,3vw,42px)/1.15 Georgia;margin:0 0 22px;letter-spacing:-.025em}
-h3 em{display:block;color:#efad91;font-size:.72em}
+h3 em{display:block;color:#ffea52;font-size:.72em}
 ol{list-style:none;padding:0;counter-reset:song}
-li{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #493f51;padding:6px 0;line-height:1.35}
-li:before,time{font:14px monospace;color:#c8bbd8}
+li{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #314568;padding:6px 0;line-height:1.35}
+li:before,time{font:14px monospace;color:#bfd8f8}
 li:before{counter-increment:song;content:counter(song,decimal-leading-zero)}
 .vinyl li:before{content:counter(song,upper-alpha)}
 time{margin-left:auto}
-blockquote{font-size:clamp(22px,2.3vw,30px);font-style:italic;color:#eeb29b;line-height:1.35}
-a:focus-visible{outline:2px solid #efad91;outline-offset:4px}
+blockquote{font-size:clamp(22px,2.3vw,30px);font-style:italic;color:#ffed91;line-height:1.35}
+a:focus-visible{outline:2px solid #ffea52;outline-offset:4px}
 @media(max-width:760px){
-.hero p{width:auto}.wings{width:35%;top:9%}h1{font-size:15vw}
+.hero{display:flex;flex-direction:column;gap:20px;text-align:center}
+.logo{width:min(58%,230px)}h1{font-size:9.5vw}nav{justify-content:center}
 header,footer{font-size:10px}.hero{padding:32px 0}nav{gap:12px;font-size:14px}.button{padding:10px}
 .grid{grid-template-columns:repeat(3,1fr);gap:14px 10px;font-size:16px}
 .grid small{font-size:10px;letter-spacing:0}
 article,.pair{display:block}figure{margin:0 auto 24px;max-width:380px}
 .pair>div+div{margin-top:30px}}
 </style></head><body><main>
-<header><span>ButterflyPolite</span><span>Band archive</span></header>
-<section class="hero"><div class="wings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<h1>Butterfly<em>Polite</em></h1>
+<header><span>Leicester, UK</span><span>Band archive</span></header>
+<section class="hero">
+<svg class="logo" viewBox="110 82 452 432" aria-hidden="true">
+  <!-- Keep the original sleeve scan intact and isolate its printed butterfly. -->
+  <defs><clipPath id="ep-motif">
+    <path d="M140 90 L187 91 Q222 117 260 164 Q279 175 283 209 L295 255 L298 249 L308 247 L322 250 L329 267 L353 255 Q390 218 420 217 Q539 203 539 229 Q564 236 535 272 L471 342 Q430 412 400 402 Q416 445 395 458 L350 489 Q337 495 313 492 Q295 519 282 480 L274 443 Q259 480 239 477 L233 462 Q221 466 223 437 Q174 472 173 442 Q161 444 162 428 Q134 406 134 387 Q115 337 124 324 Q132 312 157 300 Q132 287 136 246 L139 197 Z"/>
+  </clipPath></defs>
+  <image href="ep.jpg" width="599" height="588" clip-path="url(#ep-motif)"/>
+  <path fill="none" stroke="#70cfff" stroke-width="2.5" stroke-linecap="round" d="M309 249 Q305 189 287 154 M318 249 Q319 194 298 168 M321 245 Q342 210 365 187 L383 184 M325 260 Q352 225 377 202 L395 199"/>
+</svg>
+<div><h1>butterfly<span>polite</span></h1>
 <p>ButterflyPolite were a Leicester band formed by Sarah Marshall (vocals), Andy Jenkinson and James Douglas Jenkinson.</p>
 <nav><a class="button" href="https://open.spotify.com/artist/7N2esuxKIDDD9eg5oSpCZg">Spotify ↗</a>
 <a href="https://butterflypolite.bandcamp.com/">Bandcamp ↗</a>
-<a href="https://www.youtube.com/channel/UC-3fHeWfo_vaZCdcgli3Vbw">YouTube ↗</a></nav></section>
+<a href="https://www.youtube.com/channel/UC-3fHeWfo_vaZCdcgli3Vbw">YouTube ↗</a></nav></div></section>
 <section><h2>Releases</h2><div class="grid">
 <a href="#http"><img src="http.webp" alt="">Http<small>Album</small></a>
 <a href="#ep"><img src="ep.jpg" alt="">Bursting Bubbles<small>EP</small></a>
