@@ -42,6 +42,25 @@ header,footer{font-size:10px}.hero{padding:32px 0}nav{gap:12px;font-size:14px}.b
 .grid small{font-size:10px;letter-spacing:0}
 article,.pair{display:block}figure{margin:0 auto 24px;max-width:380px}
 .pair>div+div{margin-top:30px}}
+
+#mess{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+#mess .insert{display:grid;grid-template-columns:40% 1fr;gap:6%;align-items:center;border-top:1px solid #405886;margin-top:20px;padding-top:20px;font-size:16px}
+#mess .hint,#mess details p,#mess details figcaption{font:15px/1.65 system-ui;color:#bfd8f8}
+#mess li{display:block;padding:0;counter-increment:song}
+#mess li:before{content:none}
+#mess summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:9px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+#mess summary:before{content:counter(song,decimal-leading-zero);font:14px monospace;color:#92d6ff}
+#mess summary:after{content:'+';color:#ffea52}
+#mess summary img{width:42px;height:48px;object-fit:contain}
+#mess summary span{overflow-wrap:anywhere}
+#mess summary:hover,#mess details[open] summary{color:#ffea52}
+#mess details[open] summary:after{content:'−'}
+#mess details figure{margin:10px auto;max-width:none}
+#mess details img{object-fit:contain;max-height:65vh}
+#mess details figcaption{margin-top:8px}
+#mess details p{color:inherit}
+@media(max-width:760px){#mess summary{gap:6px;font-size:16px}}
 </style></head><body><main>
 <header><span>Leicester, UK</span><span>Band archive</span></header>
 <section class="hero">
@@ -82,18 +101,41 @@ article,.pair{display:block}figure{margin:0 auto 24px;max-width:380px}
 <li>If He’s Looking Down</li>
 <li>Un-natural Selection</li>
 </ol><p>Sally Thomson played cello on <em>Bubble Burst</em> and Jon Wilson played guitar on <em>Un-natural Selection</em>.</p></div></article>
-<article id="mess" tabindex="-1"><figure><a href="mess.webp"><img src="mess.webp" alt="The Mess We Made · Album front cover"></a><aside><a href="mess-inside.webp"><img src="mess-inside.webp" alt="The Mess We Made">Inside ↗</a><a href="mess-back.webp"><img src="mess-back.webp" alt="The Mess We Made">Back ↗</a></aside></figure><div><small>Album</small><h3>The Mess We Made</h3><ol><li>Razor Blade<time>3:18</time></li>
-<li>Breathe<time>3:14</time></li>
-<li>Am I God?<time>4:35</time></li>
-<li>Dear Mr Pringle<time>3:29</time></li>
-<li>R.E.S.P.E.C.T.E.T.C<time>4:34</time></li>
-<li>Neverliveduptothemyth<time>4:12</time></li>
-<li>Romeo Moment<time>4:04</time></li>
-<li>Hope Springs<time>5:45</time></li>
-<li>Last Forever<time>3:36</time></li>
-<li>Wait In The Wings<time>3:12</time></li>
-<li>Nothing Left To Lose (I’d Let You)<time>3:59</time></li>
-</ol><a href="https://music.apple.com/gb/album/the-mess-we-made/1518937317">Listen on Apple Music ↗</a></div></article>
+<article id="mess" tabindex="-1"><figure><a href="mess.webp"><img src="mess.webp" alt="The Mess We Made · Album front cover"></a><aside><a href="mess-inside.webp"><img src="mess-inside.webp" alt="The Mess We Made">Inside ↗</a><a href="mess-back.webp"><img src="mess-back.webp" alt="The Mess We Made">Back ↗</a></aside><figcaption class="insert"><a href="booklet/large.webp"><img src="booklet/large.webp" loading="lazy" alt="A red butterfly above five faces framed by clasped hands"></a><div><small>Limited edition</small><a href="https://therba.org/news/george-large-sen-rba-hon-rtd-ri-1936-2025/">George Large</a> painted an alternative cover for <em>The Mess We Made</em>. It came as an insert with the limited edition CD.</div></figcaption></figure><div><small>Album · 11 November 2006</small><h3>The Mess We Made</h3><p>Written and recorded in Cornwall and Leicestershire. ButterflyPolite played, arranged and recorded the album, with programming by Andy and J. Douglas.</p>
+<h2>Artwork &amp; credits</h2><p class="hint">Select a song to open its booklet page.</p><ol><li><details name="songs"><summary><img loading="lazy" src="booklet/1.jpg" alt=""><span>Razor Blade</span><time>3:18</time></summary>
+<figure><a href="booklet/1.jpg"><img loading="lazy" src="booklet/1.jpg" alt="Lyrics pieced together from magazine cuttings"></a><figcaption>Collage · J. Douglas · <a href="booklet/1.jpg">Full size ↗</a></figcaption></figure>
+<p>Andy — guitar, bass<br>Sarah — all vocals<br>J. Douglas — glockenspiel<br>Kerry — violin, flute<br>Jon — electric guitar</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/2.jpg" alt=""><span>Breathe</span><time>3:14</time></summary>
+<figure><a href="booklet/2.jpg"><img loading="lazy" src="booklet/2.jpg" alt="Blue ripples between grey clouds and orange paint"></a><figcaption>Oil on canvas · Kerry Jenkinson · <a href="booklet/2.jpg">Full size ↗</a></figcaption></figure>
+<p>Sarah — vocal<br>Kerry — oboe, flute<br>Andy — bass<br>J. Douglas — drums, glockenspiel<br>Jon — guitar, breathing</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/3.jpg" alt=""><span>Am I God?</span><time>4:35</time></summary>
+<figure><a href="booklet/3.jpg"><img loading="lazy" src="booklet/3.jpg" alt="Yellow machines tending rows of insects"></a><figcaption>Illustration · Nicky Kirk · <a href="booklet/3.jpg">Full size ↗</a></figcaption></figure>
+<p>Sarah — vocal, acoustic guitar, vocal effects<br>Kerry — violin<br>Andy — guitar, bass<br>Jon — guitar</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/4.jpg" alt=""><span>Dear Mr Pringle</span><time>3:29</time></summary>
+<figure><a href="booklet/4.jpg"><img loading="lazy" src="booklet/4.jpg" alt="Letters and a candle beside a fireplace"></a><figcaption>Photograph · J. Wilson · <a href="booklet/4.jpg">Full size ↗</a></figcaption></figure>
+<p>Ben Pringle — piano<br>Sarah — vocal<br>Kerry — violin<br>Kate — violin<br>J. Douglas — chromatic harmonica</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/5.jpg" alt=""><span>R.E.S.P.E.C.T.E.T.C</span><time>4:34</time></summary>
+<figure><a href="booklet/5.jpg"><img loading="lazy" src="booklet/5.jpg" alt="Three figures in red and blue light beneath a chandelier"></a><figcaption>Photograph · A. Jenkinson · <a href="booklet/5.jpg">Full size ↗</a></figcaption></figure>
+<p>Kerry — violin, viola, flute<br>J. Douglas — glockenspiel, percussion, piano outro<br>Sarah — vocal<br>Andy — pianos, bass<br>Steve Duguid — French horn</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/6.jpg" alt=""><span>Neverliveduptothemyth</span><time>4:12</time></summary>
+<figure><a href="booklet/6.jpg"><img loading="lazy" src="booklet/6.jpg" alt="Silhouette at a window overlooking bare trees"></a><figcaption>Photograph · David Oates · <a href="booklet/6.jpg">Full size ↗</a></figcaption></figure>
+<p>Kerry — oboe, flute<br>Andy — guitar, bass<br>Sarah — vocal<br>J. Douglas — percussion</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/7.jpg" alt=""><span>Romeo Moment</span><time>4:04</time></summary>
+<figure><a href="booklet/7.jpg"><img loading="lazy" src="booklet/7.jpg" alt="Two figures painted in red and black"></a><figcaption>Oil on canvas · Louisa Marshall · <a href="booklet/7.jpg">Full size ↗</a></figcaption></figure>
+<p>Kerry — violin, viola, clarinet<br>Andy — bass<br>Sarah — vocal<br>Jon — guitar<br>J. Douglas — melodica, percussion<br>Jon and J. Douglas — background vocals<br>Andy and J. Douglas — guitarmonics</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/8.jpg" alt=""><span>Hope Springs</span><time>5:45</time></summary>
+<figure><a href="booklet/8.jpg"><img loading="lazy" src="booklet/8.jpg" alt="A hand-painted Hope Springs sign beside muddy puddles"></a><figcaption>Photograph · J. Douglas · <a href="booklet/8.jpg">Full size ↗</a></figcaption></figure>
+<p>Andy — guitar, electric bass<br>Sarah — vocal<br>Ross Hillard — double bass<br>Kerry — flute, violin<br>Jon — guitar<br>Andy and J. Douglas — background vocals</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/9.jpg" alt=""><span>Last Forever</span><time>3:36</time></summary>
+<figure><a href="booklet/9.jpg"><img loading="lazy" src="booklet/9.jpg" alt="A veiled face against butterfly wallpaper"></a><figcaption>Video still · Ben Merryfied · <a href="booklet/9.jpg">Full size ↗</a></figcaption></figure>
+<p>Tim Smart — trombones<br>Andy — background vocals, guitars<br>Sarah — vocal<br>Ross Hillard and Martin Slipp — double basses<br>J. Douglas — percussion, glockenspiel<br>Jon — electric guitar, backing vocal<br>Kerry — flute, violin, backing vocal</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/10.jpg" alt=""><span>Wait In The Wings</span><time>3:12</time></summary>
+<figure><a href="booklet/10.jpg"><img loading="lazy" src="booklet/10.jpg" alt="A doll reaching for a mirrored box"></a><figcaption>Sculpture · A. Jenkinson · <a href="booklet/10.jpg">Full size ↗</a></figcaption></figure>
+<p>Andy — bass<br>J. Douglas — tenor vocal<br>Alex Benyon — mandola<br>Sarah — all vocals<br>Kerry — flute, oboe</p></details></li>
+<li><details name="songs"><summary><img loading="lazy" src="booklet/11.jpg" alt=""><span>Nothing Left To Lose (I’d Let You)</span><time>3:59</time></summary>
+<figure><a href="booklet/11.jpg"><img loading="lazy" src="booklet/11.jpg" alt="A woman holding bleach beside a man in the bath"></a><figcaption>Photograph · A. Jenkinson · <a href="booklet/11.jpg">Full size ↗</a></figcaption></figure>
+<p>Andy — guitar, bass<br>Sarah — vocal<br>Jon — guitar<br>J. Douglas — harmonica</p></details></li>
+</ol><p class="hint">All songs © A. Jenkinson. With thanks to Dan Fowler, Kate Brennan, Dan Hawkins, Rachel Gurney and George Large.</p><a href="https://music.apple.com/gb/album/the-mess-we-made/1518937317">Listen on Apple Music ↗</a></div></article>
 <article id="single" tabindex="-1"><figure><a href="single.jpg"><img src="single.jpg" alt="Hope Springs c/w ExLoafer · 7″ single front cover"></a><aside><a href="single-back.webp"><img src="single-back.webp" alt="Hope Springs c/w ExLoafer">Back ↗</a></aside></figure><div><small>7″ single</small><h3>Hope Springs c/w ExLoafer</h3><ol class="vinyl"><li>Hope Springs (The Arts and Leisure Foundation Remix)</li>
 <li>ExLoafer</li>
 </ol></div></article>
