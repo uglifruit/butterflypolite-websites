@@ -122,28 +122,47 @@ LD (HL),$3D</pre><p>$3D is DEC A. Next time round I get C. Very efficient, but c
 <div class="photos"><figure><a href="chess.png"><img src="chess.png" alt="British Lightning Chess Championships, Slough · T J Bean and G H James shared 18th place on four points." width="884" height="490" loading="lazy"></a><figcaption>British Lightning Chess Championships, Slough · T J Bean and G H James shared 18th place on four points.</figcaption></figure></div>
 <h2 id="score">Scores, undo and taking over</h2>
 <p class="stamp" id="build-17">BUILD 17 / 22 Jan 2023 · 14:57</p><h3>Big numbers</h3>
-<p>The code tracks the running scores and brings in BigNumbers.asm. The main file was saved just two minutes after Build 16.</p>
-<p class="stamp" id="build-18">BUILD 18 / 22 Jan 2023 · 17:35</p><h3>Swapping sides</h3>
-<p>The default human and computer assignments switch sides. The source also comments out the on-screen BEST diagnostic.</p>
+<p>After the boring job of being the intermediary between Othello-playing computers, and the brain burn from trying to get hypothetical moves considered – I decided I’d write a routine to write <code>BIGNUMBERS</code> to the screen. Physically big numbers, rather than numerically. Drawing numbers on a Spectrum is easy. Drawing attractive, oversized numbers in machine code is considerably more of a faff, but I rather like the challenge of navigating the screen display on the ZX Spectrum which is mapped to the memory.</p><p>This was deliberately awkward as I wanted something that didn’t look Spectrummy, so the characters I designed were 12 pixels wide. This meant that two numbers would neatly occupy three 8×8 pixel cells – but it meant that there needed to be some bit-shifting of the data as it was printed to the screen on every other number.</p>
+<div class="photos"><figure><a href="numbers.png"><img src="numbers.png" alt="Large two-digit scores on either side of the board" width="740" height="585" loading="lazy"></a><figcaption>Nice Big Numbers</figcaption></figure></div>
+<p>I rather liked the result, which didn’t remind me of any ZX Spectrum games I knew.</p>
+<p class="stamp" id="build-18">BUILD 18 / 22 Jan 2023 · 17:35</p><h3>Who’s on first?</h3>
+<p>Here I decided to swap who ‘went first’. And having spent quite some time getting the computer to work out what the ‘best’ move was at any point, I decided it was probably cheating to have it tell me, so I removed this diagnostic ‘feature’ that was giving me a notable advantage in playing. It also meant I started losing to the computer, which was … pleasing, and humbling in equal measure.</p>
 <p class="stamp" id="build-19">BUILD 19 / 31 Jan 2023 · 13:34</p><h3>Undo and the edges</h3>
-<p>SAVEUNDO and RESTOREUNDO keep a copy of the board, scores and player. A skill flag lets me experiment with counting flips along an edge twice.</p>
+<p>Having been beaten by the computer, it seemed wise to add an UNDO feature. Pressing ‘U’ would restore the position immediately before the last human move.</p>
+<p>This meant that it could undo two moves. My rubbish move and the computer’s subsequent demonstration of precisely why it was rubbish.</p>
+<h4>Close to the edge</h4>
+<p>I decided to experiment with a strategy that counted captures along an edge twice. Like the ‘Nasty’ penchant for forcing a pass, this was another ‘flag’ within the computer skill level.</p><p>I was considering that in order to provide something more meaty than just ‘play the computer at Othello’ I might introduce different personalities of opponent. This flag created a personality that really favoured capturing edge pieces.</p>
 <p class="stamp" id="build-20">BUILD 20 / 04 Feb 2023 · 19:21</p><h3>Taking over</h3>
-<p>Keys 1 and 2 let a human take over a computer player. A line indicates whose turn it is. The source asks “Could this be prettier” and answers “No, I like it”.</p>
-<p class="stamp" id="build-21">BUILD 21 / 04 Feb 2023 · 19:58</p><h3>Who won?</h3>
-<p>The source changes the test skill settings and records checks for wins, draws and forced passes. The notes also suggest counting counters to avoid two passes on a full board.</p>
+<p>I now set the computer vs computer playing many, many games, with me rebuilding and rebuilding and rebuilding with different skill levels/personalities against one another. Having the default build start a CPU vs CPU game, I decided to add a ‘take over from here’ feature, so I could swoop in at the last minute to claim the glory as my own.</p><p>I also added a discreet indicator line under the BIG NUMBERS showing whose go it was, and labelling for whose score was whose. I quite liked the minimalist display that the game was shaping up with.</p>
+<div class="photos"><figure><a href="turn.png"><img src="turn.png" alt="Black leads White 06–04 with a line marking the current player" width="744" height="588" loading="lazy"></a><figcaption>You can’t go there, Mr BLACK player.</figcaption></figure></div>
+<p class="stamp" id="build-21">BUILD 21 / 04 Feb 2023 · 19:58</p><h3>You win, again</h3>
+<p>An end game condition for Othello is that neither player can go, so two consecutive passes end the game, which I was checking for. This became a little absurd in watching CPU-vs-CPU games as they mainly ended with a full board, and then two ‘passes’. I made a note to end the game as soon as the board was full.</p><p>Building upon my success with taking over from computer players, I added the reverse functionality to hand play to the computer.</p><p>This meant at a pinch I could be obviously losing a game, and take over as the opponent, and make the CPU play from my losing position. Very gratifying.</p><p>Enjoying the clean display meant that these moves – Undo, Take over play, Give Play to Computer were all shortcut keys … not the more obvious approach of using an on-screen menu.</p>
 <h2 id="hints">Hints, menus and replay</h2>
-<p class="stamp" id="build-22">BUILD 22 / 06 Feb 2023 · 22:22</p><h3>Asking for a hint</h3>
-<p>Hint.asm joins the game. Undo also remembers the number of counters used, so the restored position has the right count.</p>
-<p class="stamp">CSSCGC 2023 / Review published 6 February 2023</p><h3>Spec A Sketch</h3>
-<p>The day I saved the hint routine for Othello, the competition blog reviewed my Etch A Sketch, entered as Uglifruit. I’d insisted on doing the whole thing in BASIC. SCREEN$ recognised inverted characters too, so I had to fiddle with the top left pixel of the graphics blocks to tell them apart. Press S and the drawing shrank. You could carry on drawing on the little one.</p>
+<p class="stamp" id="build-22">BUILD 22 / 06 Feb 2023 · 22:22</p><h3>Cheats never prosper</h3>
+<p>I added a count of the counters on the board. Once all 64 were down, the game ended without the two daft passes.</p>
+<p>As I had worked out the ‘best’ move as the game was playing, I thought it’d be handy to add a HINT mode. This also introduced another bug that took three years to find. I thought the computer should use the highest skill level to suggest a move for you, if you requested a hint… so it changed skill level to calculate the Best Move but never changed back!</p><p>This meant that there was an ironic situation that the beginner player would be playing a CPU on a lower skill setting, and ask for a hint … only to have the computer then become much more capable for the rest of the game. Oops.</p>
+<p>Here is the stupid bug in my assembly within the HINT routine...</p>
+<pre><code>LD BC,(SKILLLEVELS)   ; get the skill level
+LD (TEMPSKILLS),BC    ; save the skill level temporarily</code></pre>
+<p>And then, towards the end of the HINT routine...</p>
+<pre><code>CALL DRAWCURSOR       ; redraw the cursor
+RET                   ; return from Hint routine
+LD BC,(TEMPSKILLS)    ; get the original skill level
+LD (SKILLLEVELS),BC   ; restore the original skill level</code></pre>
+<p>I idiotically placed the ‘restore skill’ instructions <strong>AFTER</strong> the return from this subroutine, so it never happens.</p>
+<p class="stamp">CSSCGC 2023 / Review published 6 February 2023</p><h3>Spec A Sketch (A distraction)</h3>
+<p>The day I built the hint routine for Othello, the Crap Games Competition blog reviewed my Etch A Sketch. I’d insisted on doing the whole thing in BASIC, and spent ages working on it, especially given there was a ‘no more etch-a-sketch’ rule in place…</p>
 <p><a href="https://csscgc23.blogspot.com/2023/02/spec-sketch-uglifruit.html">Read the competition review ↗</a></p>
-<p class="stamp" id="build-23">BUILD 23 / 22 Feb 2023 · 11:47</p><h3>A menu of its own</h3>
-<p>The main program now includes separate menu and status routines. The player can see the game settings before play begins.</p>
-<p class="stamp" id="build-24">BUILD 24 / 25 Feb 2023 · 16:01</p><h3>Saving a position</h3>
-<p>RAM save, tiny board coordinates, a pause for passing and handicap handling appear together. Undo now remembers how far the move history had got.</p>
-<p class="stamp" id="build-25">BUILD 25 / 05 Mar 2023 · 12:04</p><h3>Playing it back</h3>
-<p>REPLAY.asm joins the main file. The recorded moves can be played through again. A later source comment records that this build broke the winner indicator.</p>
-<div class="photos"><figure><a href="clip1.gif"><img src="clip1.gif" alt="Build 25 · Recording the moves" width="640" height="480" loading="lazy"></a><figcaption>Build 25 · Recording the moves</figcaption></figure></div>
+<p class="stamp" id="build-23">BUILD 23 / 22 Feb 2023 · 11:47</p><h3>Me ‘n’ U</h3>
+<p>I knew at some point I’d have to tackle the ‘front end’ of the game. Which I wasn’t looking forward to at all. Recompiling each time I changed a skill level was a bit daft though. As an interim at least I decided to indicate the skill level on a start page, reusing my BIGNUMBERs routine that I’d put so much work into.</p>
+<div class="photos"><figure><a href="menu.png"><img src="menu.png" alt="Othello start screen with both skill levels" width="764" height="593" loading="lazy"></a><figcaption>A very minimal front end. What excellent graphics on the O of Othello, Andy. Inspired.</figcaption></figure><figure><a href="result.png"><img src="result.png" alt="End-of-game display with the final scores" width="757" height="597" loading="lazy"></a><figcaption>Similarly flamboyant end-of-game GFX</figcaption></figure></div>
+<p class="stamp" id="build-24">BUILD 24 / 25 Feb 2023 · 16:01</p><h3>Save me!</h3>
+<p>I know what this game needs! STORE and RESTORE button features, for when you thought you might be winning.</p><p>Also, wouldn’t it be nice to write another character printing routine – this time one being TINY that used characters only 4 pixels wide to show the moves at the side of the board? This meant each character would need to be offset in both the X and Y directions.</p>
+<div class="photos"><figure><a href="tiny.png"><img src="tiny.png" alt="Tiny move coordinates printed down the right of a blank Spectrum test screen" width="718" height="565" loading="lazy"></a><figcaption>A diversion into writing a print driver and designing a font that’d be able to squeeze a board’s worth of moves into the space at the right of the playboard.</figcaption></figure></div>
+<p> Really awkward on the ZX Spectrum screen.</p><p>And also to store each move of the game (so UNDO could redraw the move list).</p><p>And also add a handicap system to give a player corner(s) at the start of the game for an advantage.</p><p>This was a BIG DAY. I had square eyes and bum ache by the end of it.</p>
+<p class="stamp" id="build-25">BUILD 25 / 05 Mar 2023 · 12:04</p><h3>Re re wind, and the crowd say … broken sector</h3>
+<p>I added a Replay function – to play back the game moves that’d been stored. It worked, but managed to break the ‘win condition’ for end of game. Eventually got to the bottom of it, and had it working.</p>
+<div class="photos"><figure><a href="clip1.gif"><img src="clip1.gif" alt="Build 25 · Recording the moves" width="640" height="480" loading="lazy"></a><figcaption>Othello Build 25 – Move list • 113 frames</figcaption></figure></div>
 <h2 id="april">The April playable version</h2>
 <p class="stamp">16 Apr 2023 · 13:15–15:22</p><h3>Build 25 Special Build</h3>
 <p>The special source file was saved at 13:15. SPECIALBUILD.tap followed at 13:53 and Loader.tap at 13:58. OthelloPlayable.tap is dated 15:17 and the .z80 snapshot 15:22.</p>
