@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Othello Pro · ZX Spectrum development diary — Andy Jenkinson</title>
+<meta name="description" content="From a yellow cursor in January 2023 to Othello Pro and nOthello in 2027. Andy Jenkinson’s illustrated diary of 38 builds for the 48K ZX Spectrum.">
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/navigation.css">
+<style>
+main{--mint:#91e6c1;overflow-wrap:anywhere} .opening{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:5%}
+figure{min-width:0;margin:0}figure img{display:block;width:100%;height:auto}figcaption{font-size:.9rem;color:var(--dim);margin-top:.55rem}
+main .stamp,.jump{font:600 .81rem/1.55 var(--mono);color:var(--mint);letter-spacing:.04em}
+.stamp{margin:0 0 .6rem}.opening h1{margin:.3em 0}.stripe{width:92px;height:7px;background:linear-gradient(110deg,#f55352 25%,#f9d65b 25% 50%,#6ad875 50% 75%,#51d3ed 75%);margin-bottom:1.6rem}
+main .play{display:inline-block;background:var(--mint);color:#101c16;font-weight:bold;text-decoration:none;padding:.7em 1em;margin:.6rem 0}main .play:hover{background:white}
+.jump{display:flex;gap:12px 22px;flex-wrap:wrap;border-block:1px solid var(--line);padding:20px 0;margin:32px 0}
+.story{max-width:810px;margin:auto;font-size:1.08rem;line-height:1.7}.story p{max-width:69ch}
+.story h2{font-size:clamp(1.6rem,4vw,2.35rem);letter-spacing:-.035em;line-height:1.16;margin:2.2em 0 .75em}
+.story h3{margin:0 0 .65rem;font-size:1.38rem}.story .stamp{padding-top:1.45rem;border-top:1px solid var(--line);margin-top:2rem}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;margin:1.6rem 0 2rem}
+.photos figure:only-child{grid-column:1/-1;max-width:540px;margin:auto}.photos img[src$=gif]{image-rendering:pixelated}
+details{background:var(--panel);padding:1em 1.2em;margin:1.5em 0;border-left:3px solid var(--mint)}summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:1em}pre{font: .88rem/1.4 var(--mono);overflow:auto;color:var(--mint)}
+small{color:var(--dim)}@media(max-width:680px){.opening,.photos{grid-template-columns:1fr;gap:22px}main{padding:26px 18px}.story{font-size:1rem} .jump{gap:12px 16px}}
+</style></head>
+<body class="aj-standard">
+<div class="aj-top" role="banner"><div class="aj-inner"><a class="aj-name" href="../">Andy Jenkinson</a><div class="aj-links" role="navigation" aria-label="Site navigation"><a href="../">Home</a><a href="../andy/">Portfolio</a><a href="../instruments/">Instruments</a><a href="../music/">Music &amp; Video</a><a href="../arts/">Installations</a><a href="../zx-spectrum/" aria-current="location">ZX Spectrum</a><a href="../teletext/">Teletext</a><a href="../articles/">Articles</a><a href="../voltagemediation/">Research</a></div></div></div>
+
+<main id="top"><div class="opening"><div><div class="stripe"></div><p class="stamp">ZX SPECTRUM 48K · 2023–2027</p><h1>Othello Pro</h1><p class="lede">A development diary in 38 builds</p><p>I started with a yellow square. You could move it about and, if you pressed 0, it went cyan for a bit.</p><p>Four years later I’d taught the Spectrum to play Othello. Then I had to teach it to lose.</p><a class="play" href="https://uglifruit.itch.io/zxspectrumothellopro">Get Othello Pro on itch.io ↗</a></div><figure><a href="1.webp"><img src="1.webp" alt="Othello Pro plus nOthello · 2027 loading screen" width="775" height="616" loading="eager"></a><figcaption>Othello Pro plus nOthello · 2027 loading screen</figcaption></figure></div>
+<div class="jump" aria-label="Diary chapters"><a href="#build-1">First pixels</a><a href="#build-7">First opponent</a><a href="#thinking">Look-ahead</a><a href="#build-25">Replay</a><a href="#build-38">nOthello</a><a href="#detours">Other games</a><a href="#return">Bug fixes</a><a href="#release">2027 release</a></div><article class="story">
+<p>A year of playing and reviewing (crap) ZX Spectrum games for the C.S.S.C.G.C. had just come to an end. I wrote the final blog for it on 30/12/2022, and had been itching to actually do some Spectrum programming of my own, but really hadn’t had the time.</p>
+<p class="stamp" id="build-1">BUILD 01 / 02 Jan 2023 · 23:19</p><h3>From small acorns</h3>
+<p>On 2 January I sat down and made the first inroads into what I didn’t know would take four years to complete. Build one – draw an 8×8 set of asterisks and colour it in from a hand-made board state.</p>
+<details><summary>WORKINGBOARD · Why 100 bytes for 64 squares?</summary><p>A border of zeroes stops a line of counters running off one side of the board and back on at the other.</p><pre>WORKINGBOARD:
+DEFB 0,0,0,0,0,0,0,0,0,0
+DEFB 0,0,0,0,0,0,0,0,0,0
+DEFB 0,0,0,0,0,0,0,0,0,0
+DEFB 0,0,0,0,0,0,0,0,0,0
+DEFB 0,0,0,0,1,2,0,0,0,0
+DEFB 0,0,0,0,2,1,0,0,0,0
+DEFB 0,0,0,0,0,0,0,0,0,0
+DEFB 0,0,0,0,0,0,0,0,0,0
+DEFB 0,0,0,0,0,0,0,0,0,0
+DEFB 0,0,0,0,0,0,0,0,0,0</pre></details>
+<p>I could move the yellow square around the ‘board’ using 6789 and press 0 to make it cyan momentarily. Reading five keys from half a row on the Spectrum is easier than reading arbitrary keys, so I started with the classic Sinclair Interface 2 ‘keys’.</p>
+<div class="photos"><figure><a href="clip0.gif"><img src="clip0.gif" alt="Build 1 · From small acorns" width="640" height="480" loading="lazy"></a><figcaption>Build 1 · From small acorns</figcaption></figure></div>
+<p class="stamp" id="build-2">BUILD 02 / 05 Jan 2023 · 16:31</p><h3>Drawing the counters</h3>
+<p>Pixel art isn’t my specialism, and I marvel at those people who can fashion something recognisable from 16×16 pixels and animate it. I thought an Othello piece – just a circle, effectively – was probably just about within my skillset.</p>
+<div class="photos"><figure><a href="board.png"><img src="board.png" alt="Build 2 · The first board and counters" width="748" height="604" loading="lazy"></a><figcaption>Build 2 · The first board and counters</figcaption></figure></div>
+<p>I thought the 24×24 pixel squares looked nice, but they didn’t leave me much room on the screen for anything else. Which is surely alright in a game of Othello. What else do you need to see…?</p>
+<p class="stamp" id="build-3">BUILD 03 / 05 Jan 2023 · 17:22</p><h3>A Cursor</h3>
+<p>Added a routine to draw (and move around) a 3 cell by 3 cell attribute cursor. This meant not having to draw pixels and worry about masking, or XORing.</p>
+<p>I was patting myself on the back at this stage – it looked like a game, even if it really didn’t do anything meaningful yet.</p>
+<p class="stamp" id="build-4">BUILD 04 / 05 Jan 2023 · 21:03</p><h3>Keys and joysticks</h3>
+<p>I had read, somewhere, that the smart thing to do with key-reading on the ZX Spectrum was to decouple the actual keys from the game logic. So call the key reading routine, and – depending on the choice of the player – return joystick agnostic information that the rest of the game could use. Thus I decided to build routines that could read Q,A,O,P,M/Space – 6,7,8,9,0 – and Kempston Joystick directions.</p>
+<p>What a headache this proved to be, reading 6,7,8,9,0 was one IN command. Reading Kempston Joystick was one IN command, but the Left/Right/Up/Down/Fire order of bits were not the same, and inverted. Reading Q,A,O,P,M/Space is four IN reads, and lots of bit juggling to get them into the same format.</p>
+<p>I’m sure this is a solved problem, and I was reinventing the wheel – but I felt pleased to get it working, when it finally did.</p>
+<p class="stamp" id="build-5">BUILD 05 / 05 Jan 2023 · 22:15</p><h3>Counting captures</h3>
+<p>In playing Othello you place a counter and flip any of your opponent’s counters in each of the eight directions (cardinal directions and diagonals) if they are bookended by the piece you placed and another of your pieces (with no gaps).</p>
+<p>Writing this routine involved using eight vectors [0,+1], [+1,+1], [+1,0]. [+1,-1]. [0,-1], [-1,-1], [-1,0]. [-1,+1] and tallying how long a run in each direction from the starting point was all ‘opponent pieces’, and then discarding this number if it didn’t terminate in one of the player’s pieces (i.e. either empty, or edge of board).</p>
+<p>I printed to the screen the number of flippable counters from various board states I built, and was overjoyed when I finally got the numbers to tally! Ironed out stupid out-by-one errors on each counted line (which could end up an out-by-eight error!)</p>
+<p>I built this routine just one way around initially – black is placing a piece, white as the opponent. Then I used some self-modifying code to swap white/black around.</p>
+<details><summary>Self-modifying code · A short diversion</summary><p>Feel free to ignore this – knowing it won’t help you in day-to-day life!</p><pre>PRINT_A_CHARACTER:
+    LD A,68
+    RST 16</pre><p>This prints a D. To change it to E next time, I can alter the byte immediately after the opcode.</p><pre>LD HL,PRINT_A_CHARACTER+1
+LD (HL),69</pre><p>Or I can replace the instruction itself. This prints E…</p><pre>       LD A,68
+LABEL: INC A
+       RST 16</pre><p>…until I do this.</p><pre>LD HL,LABEL
+LD (HL),$3D</pre><p>$3D is DEC A. Next time round I get C. Very efficient, but crikey it is hard to debug. The source code might well read differently to the actual instructions being executed!</p></details>
+<p class="stamp" id="build-6">BUILD 06 / 05 Jan 2023 · 22:37</p><h3>Turning the counters over</h3>
+<p>I realised that the flipping routine was very similar to the counting routine – checking the lines in each direction but flipping them. I added some code to the counting routine and had a flag checked that skipped this if it was only counting, rather than flipping. This felt efficient, but was already confusing to debug.</p>
+<p>This was the build where I swapped the default control method to be QAOPM, and I could alternately place pieces anywhere, and it’d flip and numerically print the number it had flipped so I could make sure it was working.</p>
+<p class="stamp" id="build-7">BUILD 07 / 06 Jan 2023 · 16:16</p><h3>The Spectrum chooses</h3>
+<p>BUBBLESORT. If you had a ZX Spectrum with the <em>Horizons</em> demo tape, you’ll be very familiar with <a href="https://spectrumcomputing.co.uk/entry/16087/ZX-Spectrum/Bubblesort">BubbleSort</a>.</p><p>I gave each legal move a score for the counters it would flip, plus a weighting for the square. I went through the scores comparing adjacent pairs, swapping them if the second was higher. Each time I swapped two scores I had to swap the corresponding moves as well.</p>
+<p>Actually displaying this information to me whilst working on it was harder than I’d have hoped. Having used up nearly all the screen real estate on the board I was loath to rewrite something to display that, so decided in my infinite wisdom to squeeze the contents of the array to the screen around the sides of the board.</p>
+<div class="photos"><figure><a href="clip7.gif"><img src="clip7.gif" alt="Build 7 · Four opening moves, all scoring 2" width="640" height="480" loading="lazy"></a><figcaption>Build 7 · Four opening moves, all scoring 2</figcaption></figure><figure><a href="clip8.gif"><img src="clip8.gif" alt="Build 7 · Later in the game" width="640" height="480" loading="lazy"></a><figcaption>Build 7 · Later in the game</figcaption></figure></div>
+<p>This awful mess is how I displayed it. The top table, split in two, shows the values. Bubblesorted. The computer gives me the co-ordinates of the top move and I move the cursor there and place the counter myself.</p>
+<p>The gobbledygook at the bottom is the move table. I added 48 to each square number to get a printable character. C is 67, so that’s square 19. The computer says 3,4 – row first, then column. B is immediately to its left.</p>
+<p>I’d written the 64 weights as four lines of sixteen numbers and put the bonuses at the four corners of the listing. On the actual board that made H2 and A7 particularly desirable. Oh dear.</p>
+<h2 id="choice">How good should it be?</h2>
+<p class="stamp" id="build-8">BUILD 08 / 09 Jan 2023 · 23:30</p><h3>Giving it a choice</h3>
+<p>I gave the computer a bit of leeway. At skill 1 it could choose at random between equally good moves. At skill 3 it could also pick a move one or two points below the best. I’d also put the four corner bonuses in the right places.</p>
+<p class="stamp" id="build-9">BUILD 09 / 11 Jan 2023 · 20:06</p><h3>A second copy</h3>
+<p>The main assembly file matches Build 8 byte for byte, with a later timestamp. The surviving source gives no separate feature for this build.</p>
+<p class="stamp" id="build-10">BUILD 10 / 12 Jan 2023 · 22:27</p><h3>Putting numbers to squares</h3>
+<p>Each player now had a separate skill setting and a table of their own. One valued corners at 6 and some edge squares at 2. The other gave every square 1.</p>
+<p class="stamp" id="build-11">BUILD 11 / 13 Jan 2023 · 16:23</p><h3>Thinking off screen</h3>
+<p>The source separates some drawing code from move evaluation. A trial move needs to be tested without showing the player a counter that never lands there.</p>
+<p class="stamp" id="build-12">BUILD 12 / 14 Jan 2023 · 19:17</p><h3>Keeping the first set of scores</h3>
+<p>The program can back up and restore its tally table. It needs the original scores again after trying out an opponent’s reply.</p>
+<h2 id="thinking">Thinking ahead</h2>
+<p class="stamp" id="build-13">BUILD 13 / 15 Jan 2023 · 21:05</p><h3>The best possible reply</h3>
+<p>I added five to every legal move to give myself room to subtract the best reply. In the surviving test copy I’d commented out the subtraction and was actually adding the opponent’s score!</p>
+<p class="stamp" id="build-14">BUILD 14 / 15 Jan 2023 · 23:07</p><h3>With and without thinking</h3>
+<p>At 21:40 and 21:54 I saved two “nothink” variants. By 23:07 the subtraction was back in place. A comment explains that adding the reply was a debugging experiment.</p>
+<p class="stamp" id="build-15">BUILD 15 / 16 Jan 2023 · 22:26</p><h3>Looking ahead</h3>
+<p>PREDICTIONLOGIC brings the tests together. In broad terms, score my move, find the opponent’s best reply and subtract it. There’s also a route for no legal moves.</p>
+<p class="stamp" id="build-16">BUILD 16 / 22 Jan 2023 · 14:55</p><h3>Beating Einar</h3>
+<p>Taking a corner changes the value of nearby squares. NASTYCHECK gives an eight-point bonus for forcing a pass when enabled. This is the first numbered source with the comment “MIGHT BE BEST BOARD WEIGHTING (against Einar&#x27;s Game)”.</p>
+<h3>My evening as a human interface</h3>
+<p>I ran two Spectrum emulators side by side and made each computer’s moves on the other’s behalf. Mine did very well against the Spectrum games I could find. I FINALLY beat Einar’s Pets vs Aliens Prologue. Against a browser game mine held its own up to intermediate level.</p>
+<p>ZX Reversi took SOOOOOO LONG on its higher levels. It was play by mail. Its message read “Please be quiet I am thinking”.</p>
+<h2 id="score">Scores, undo and taking over</h2>
+<p class="stamp" id="build-17">BUILD 17 / 22 Jan 2023 · 14:57</p><h3>Keeping score</h3>
+<p>The code tracks the running scores and brings in BigNumbers.asm. The main file was saved just two minutes after Build 16.</p>
+<p class="stamp" id="build-18">BUILD 18 / 22 Jan 2023 · 17:35</p><h3>Swapping sides</h3>
+<p>The default human and computer assignments switch sides. The source also comments out the on-screen BEST diagnostic.</p>
+<p class="stamp" id="build-19">BUILD 19 / 31 Jan 2023 · 13:34</p><h3>Undo and the edges</h3>
+<p>SAVEUNDO and RESTOREUNDO keep a copy of the board, scores and player. A skill flag lets me experiment with counting flips along an edge twice.</p>
+<p class="stamp" id="build-20">BUILD 20 / 04 Feb 2023 · 19:21</p><h3>Taking over</h3>
+<p>Keys 1 and 2 let a human take over a computer player. A line indicates whose turn it is. The source asks “Could this be prettier” and answers “No, I like it”.</p>
+<p class="stamp" id="build-21">BUILD 21 / 04 Feb 2023 · 19:58</p><h3>Who won?</h3>
+<p>The source changes the test skill settings and records checks for wins, draws and forced passes. The notes also suggest counting counters to avoid two passes on a full board.</p>
+<h2 id="hints">Hints, menus and replay</h2>
+<p class="stamp" id="build-22">BUILD 22 / 06 Feb 2023 · 22:22</p><h3>Asking for a hint</h3>
+<p>Hint.asm joins the game. Undo also remembers the number of counters used, so the restored position has the right count.</p>
+<p class="stamp">CSSCGC 2023 / Review published 6 February 2023</p><h3>Spec A Sketch</h3>
+<p>The day I saved the hint routine for Othello, the competition blog reviewed my Etch A Sketch, entered as Uglifruit. I’d insisted on doing the whole thing in BASIC. SCREEN$ recognised inverted characters too, so I had to fiddle with the top left pixel of the graphics blocks to tell them apart. Press S and the drawing shrank. You could carry on drawing on the little one.</p>
+<p><a href="https://csscgc23.blogspot.com/2023/02/spec-sketch-uglifruit.html">Read the competition review ↗</a></p>
+<p class="stamp" id="build-23">BUILD 23 / 22 Feb 2023 · 11:47</p><h3>A menu of its own</h3>
+<p>The main program now includes separate menu and status routines. The player can see the game settings before play begins.</p>
+<p class="stamp" id="build-24">BUILD 24 / 25 Feb 2023 · 16:01</p><h3>Saving a position</h3>
+<p>RAM save, tiny board coordinates, a pause for passing and handicap handling appear together. Undo now remembers how far the move history had got.</p>
+<p class="stamp" id="build-25">BUILD 25 / 05 Mar 2023 · 12:04</p><h3>Playing it back</h3>
+<p>REPLAY.asm joins the main file. The recorded moves can be played through again. A later source comment records that this build broke the winner indicator.</p>
+<div class="photos"><figure><a href="clip1.gif"><img src="clip1.gif" alt="Build 25 · Recording the moves" width="640" height="480" loading="lazy"></a><figcaption>Build 25 · Recording the moves</figcaption></figure></div>
+<h2 id="april">The April playable version</h2>
+<p class="stamp">16 Apr 2023 · 13:15–15:22</p><h3>Build 25 Special Build</h3>
+<p>The special source file was saved at 13:15. SPECIALBUILD.tap followed at 13:53 and Loader.tap at 13:58. OthelloPlayable.tap is dated 15:17 and the .z80 snapshot 15:22.</p>
+<div class="photos"><figure><a href="clip9.gif"><img src="clip9.gif" alt="April 2023 · Setting up the playable version in BASIC" width="640" height="480" loading="lazy"></a><figcaption>April 2023 · Setting up the playable version in BASIC</figcaption></figure></div>
+<h2 id="may">Getting back into the game</h2>
+<p class="stamp" id="build-26">BUILD 26 / 01 May 2023 · 20:15</p><h3>The replay question</h3>
+<p>The program now asks whether to replay the game. A source note marks the winner indicator as fixed in this build.</p>
+<p class="stamp" id="build-27">BUILD 27 / 02 May 2023 · 17:17</p><h3>Black starts under human control</h3>
+<p>The main-file change is a single default setting. Black switches from computer to human control.</p>
+<p class="stamp" id="build-28">BUILD 28 / 07 May 2023 · 23:44</p><h3>Making the easy levels easier</h3>
+<p>SETUPBOARDBIAS copies the square values into the players’ tables. FLATTENTHEBIAS lets the game remove positional preferences for a less experienced opponent.</p>
+<p class="stamp" id="build-29">BUILD 29 / 09 May 2023 · 12:08</p><h3>Tidying the end of a game</h3>
+<p>One route to the end of the game now pops a saved register pair off the stack. REPLAY.asm has the same save time.</p>
+<p class="stamp" id="build-30">BUILD 30 / 09 May 2023 · 20:18</p><h3>Remembering the settings</h3>
+<p>The game keeps the selected control method and handicap in named variables. SETCONTROLMETHOD applies the choice.</p>
+<p class="stamp" id="build-31">BUILD 31 / 09 May 2023 · 20:36</p><h3>Clearing out a test</h3>
+<p>The main file loses a commented-out border-colour test. A tape called Othello Build 10th May.tap follows on 10 May at 17:58.</p>
+<p class="stamp" id="build-32">BUILD 32 / 17 May 2023 · 20:14</p><h3>Back to the menu</h3>
+<p>A common waiting routine handles a key or joystick input. REVERSIRESTART gives the game a route back to the menu after play.</p>
+<p class="stamp" id="build-33">BUILD 33 / 25 May 2023 · 21:40</p><h3>Where I left the cursor</h3>
+<p>The one-player game saves the human player’s cursor position while the computer takes its turn.</p>
+<p class="stamp" id="build-34">BUILD 34 / 25 May 2023 · 21:40</p><h3>Another assembled copy</h3>
+<p>The main source matches Build 33 and carries the same timestamp. A separate tape in the Build 34 folder is dated 26 May at 12:25.</p>
+<p class="stamp" id="build-35">BUILD 35 / 27 May 2023 · 13:31</p><h3>Quitting a game</h3>
+<p>On a human turn the program saves the undo state and checks the keyboard for a quit command.</p>
+<p class="stamp" id="build-36">BUILD 36 / 28 May 2023 · 19:13</p><h3>Corners from the outset</h3>
+<p>The code checks each corner of a handicapped starting position and adjusts the surrounding weights before the first move.</p>
+<h2 id="stable">Build 37 in action</h2>
+<p class="stamp" id="build-37">BUILD 37 / 28 May 2023 · 19:39</p><h3>The stable build</h3>
+<p>The final entry in the exemplar table changes from 0 to 6, restoring the fourth corner’s missing weight. The diagnostic display can inspect a player’s weighting table. This is the version I came back to in 2026.</p>
+<div class="photos"><figure><a href="clip5.gif"><img src="clip5.gif" alt="Build 37 · Scrolling menu" width="640" height="480" loading="lazy"></a><figcaption>Build 37 · Scrolling menu</figcaption></figure><figure><a href="clip4.gif"><img src="clip4.gif" alt="Rules and keys" width="640" height="480" loading="lazy"></a><figcaption>Rules and keys</figcaption></figure><figure><a href="clip2.gif"><img src="clip2.gif" alt="Controls and opening moves" width="640" height="480" loading="lazy"></a><figcaption>Controls and opening moves</figcaption></figure><figure><a href="clip3.gif"><img src="clip3.gif" alt="Menu and replay" width="640" height="480" loading="lazy"></a><figcaption>Menu and replay</figcaption></figure></div>
+<p class="stamp" id="build-38">BUILD 38 / 18 Jun 2023 · 20:58</p><h3>Nothello</h3>
+<p>The aim is to finish with fewer counters. NOTHELLOFLAG and a temporary table appear in an experiment that reverses the order of the scored moves.</p>
+<div class="photos"><figure><a href="clip6.gif"><img src="clip6.gif" alt="Build 38 · The beginnings of nOthello" width="1296" height="562" loading="lazy"></a><figcaption>Build 38 · The beginnings of nOthello</figcaption></figure></div>
+<h2 id="detours">What I did instead of finishing Othello</h2>
+<p>Looking at the Othello folder, you’d think I’d given the Spectrum the rest of 2023 off. I’d hosted the Crap Game Competition in 2022. In 2023 I could enter it again. I put a lot of effort into these games, and nearly all of them distracted me from Othello. The dates here are when the reviews appeared. Some of the work went on well before that.</p>
+<p class="stamp">CSSCGC 2023 / Review published 15 July 2023</p><h3>The Curious Consequence Of Negative Co-ordinate Space</h3>
+<p>Try typing PRINT AT 5,-4;&quot;HELLO WORLD&quot; into Spectrum BASIC. It works. ATTR will let you look at what’s there, too. Somehow the question of what lived four columns to the left of the screen turned into twelve levels of caverns, a title tune and a single user-defined graphic.</p>
+<p><a href="https://csscgc23.blogspot.com/2023/07/the-curious-consequence-of-negative-co.html">Read the competition review ↗</a></p>
+<p class="stamp">CSSCGC 2023 / Review published 30 July 2023</p><h3>udgil and the cursed scroll</h3>
+<p>In this one the face of the chap introducing the game was also part of the program. The bytes that drew him doubled as machine code. Then you flew a little white ship into something green and a poem appeared on the screen.</p>
+<p><a href="https://csscgc23.blogspot.com/2023/07/udgil-and-cursed-scroll-andy-jenkinson.html">Read the competition review ↗</a></p>
+<p class="stamp">CSSCGC 2023 / Review published 3 September 2023</p><h3>Pam Ferris’s Ferrous Ferries</h3>
+<p>I liked the sound of “ferrous ferries”. Could I get a game out of that? Magnets gave me a way of steering the ferries. I spent ages tweaking the way it played in BASIC, and a fair amount of time just playing it. There were ten levels by the time I’d finished.</p>
+<p><a href="https://csscgc23.blogspot.com/2023/09/pam-ferriss-ferrous-ferries-andy.html">Read the competition review ↗</a></p>
+<p class="stamp">CSSCGC 2023 / Review published 4 November 2023</p><h3>Palace-Dine</h3>
+<p>I made Palace-Dine in sympathy with the Palestinians. I took the dinner scene from Carry On Up the Khyber, where the guests keep up the polite conversation as the building comes down around them and rubble lands in the soup.</p>
+<p><a href="https://csscgc23.blogspot.com/2023/11/palace-dine-andy-jenkinson.html">Read the competition review ↗</a></p>
+<p class="stamp">CSSCGC 2023 / Review published 8 December 2023</p><h3>Overis</h3>
+<p>I’d got to know the Spectrum’s OVER command while compiling a version of Cross from Cassette 50. Here the trick was to print over chunky blocks to make them disappear. Five levels, two keys, no user-defined graphics and every chance of finishing with a negative score.</p>
+<p><a href="https://csscgc23.blogspot.com/2023/12/overis-andy-jenkinson.html">Read the competition review ↗</a></p>
+<h2 id="revisit">Back to Othello</h2>
+<p class="stamp">10 Dec 2024 · 17:03–17:06</p><h3>A brief return to Build 37</h3>
+<p>The menu source and Othello-Build37.tap both carry a 17:03 timestamp. The scroller says 2024. Three minutes later there’s a separate archive of the assembly source.</p>
+<h2 id="return">Back to Build 37</h2>
+<p>I came back to the game with Claude’s help. I used Build 37 as the starting point for src and reimplemented the Nothello ideas I’d started in Build 38.</p>
+<p class="stamp">19 Dec 2026 · 21:49:38–21:49:43</p><h3>Starting again from a known build</h3>
+<p>The numbered builds went into Git. Five seconds later the working copy started from Build 37.</p>
+<p class="stamp">19 Dec 2026 · 21:54:09</p><h3>The missing legal moves</h3>
+<p>The bubble sort could leave playable squares beyond the first zero. The best move still came out on top, which helped the fault escape notice.</p>
+<p class="stamp">19 Dec 2026 · 21:54:38–21:55:05</p><h3>Two corners and two endpoints</h3>
+<p>The top-right and bottom-left corner adjustments were swapped. The look-ahead also missed square 0 and the opponent’s reply on square 63.</p>
+<p class="stamp">19 Dec 2026 · 21:55:38</p><h3>The perils of asking for help</h3>
+<p>A hint switched both players to maximum skill and returned before restoring their settings. Asking for help could make the opponent harder to beat.</p>
+<p class="stamp">19 Dec 2026 · 21:55:58–21:56:41</p><h3>Edges and the stack</h3>
+<p>The edge bonus could double flips going into the board. The stack also leaked two bytes per human move and two per replay.</p>
+<p class="stamp">19 Dec 2026 · 21:56:57–21:58:13</p><h3>Putting things back</h3>
+<p>Fixes covered a stale square after pressing C, incomplete undo and RAM restoration, a move count out by one and a repeated keypress at the replay prompt.</p>
+<p class="stamp">19 Dec 2026 · 22:17:56</p><h3>Instructions</h3>
+<p>The instructions clarify that undo is unavailable during replay. The scroller now says 2027.</p>
+<h2 id="testing">The Spectrum plays for itself</h2>
+<p class="stamp">19 Dec 2026 · 22:48:19</p><h3>Automating my old job</h3>
+<p>The test harness runs the actual Z80 move routines in an emulator. I can now pit them against other opponents without typing every move into a second window.</p>
+<p class="stamp">19 Dec 2026 · 23:15:38–23:43:12</p><h3>A baseline and a way to experiment</h3>
+<p>At 23:15:38 the results for Build 37 and the corrected code were recorded. At 23:43:12 tune.js made it possible to try competing weighting tables.</p>
+<p class="stamp">20 Dec 2026 · 00:11:02–00:23:45</p><h3>What changes when a corner goes?</h3>
+<p>The two neighbouring edge squares and the diagonal neighbour now have separate values. At 00:23:45 a further change kept the simplified tables flat on levels 1–5.</p>
+<p class="stamp">20 Dec 2026 · 00:27:26</p><h3>Table K for levels 6–8</h3>
+<p>My original table gave corners 6 and the centre 3. Table K gives them 40 and 11. Once a corner goes, the two neighbouring edge squares rise from 0 to 15 and the diagonal from 0 to 9.</p>
+<p>At level 8 the old table scored 34½ points from 120 games (28.8%). Table K scored 113 from 240 (47.1%). These were tests against three software opponents, with half a point for a draw.</p>
+<h2 id="losing">Nothello revisited</h2>
+<div class="photos"><figure><a href="clip10.gif"><img src="clip10.gif" alt="nOthello · Fewest counters wins" width="640" height="480" loading="lazy"></a><figcaption>nOthello · Fewest counters wins</figcaption></figure></div>
+<h2 id="release">Othello Pro plus nOthello</h2><p class="stamp">2027 · ZX Spectrum 48K</p><p>There’s the yellow square again. And in the four characters I left myself down either side of the board I’ve managed to squeeze in the scores, the move list and a question about watching the whole thing all over again.</p>
+<div class="photos"><figure><a href="2.webp"><img src="2.webp" alt="Setting up Black against a level 6 Spectrum" width="751" height="602" loading="lazy"></a><figcaption>Setting up Black against a level 6 Spectrum</figcaption></figure><figure><a href="3.webp"><img src="3.webp" alt="Black leads 8–6. The yellow cursor survives." width="748" height="593" loading="lazy"></a><figcaption>Black leads 8–6. The yellow cursor survives.</figcaption></figure><figure><a href="4.webp"><img src="4.webp" alt="39–25. Watch the replay?" width="742" height="587" loading="lazy"></a><figcaption>39–25. Watch the replay?</figcaption></figure><figure><a href="5.webp"><img src="5.webp" alt="The rules, including how to win nOthello" width="708" height="576" loading="lazy"></a><figcaption>The rules, including how to win nOthello</figcaption></figure></div>
+<a class="play" href="https://uglifruit.itch.io/zxspectrumothellopro">Get Othello Pro on itch.io ↗</a><p><a href="#top">Back to the beginning ↑</a></p><small>Build times come from the last modification of the main assembly file in Reversi.rar, shown in UK local time including British Summer Time. They date the surviving copies. A feature may have been written earlier. Later times come from the uglifruit/othello-pro Git history. The animated clips show the surviving builds in action.</small></article></main><footer>Andy Jenkinson · <a href="../andy/#contact">Contact</a> · <a href="https://github.com/uglifruit">GitHub</a></footer>
+</body>
+</html>
