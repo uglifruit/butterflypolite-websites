@@ -32,7 +32,7 @@ small{color:var(--dim)}@media(max-width:680px){.opening,.photos{grid-template-co
 <div class="aj-top" role="banner"><div class="aj-inner"><a class="aj-name" href="../">Andy Jenkinson</a><div class="aj-links" role="navigation" aria-label="Site navigation"><a href="../">Home</a><a href="../andy/">Portfolio</a><a href="../instruments/">Instruments</a><a href="../music/">Music &amp; Video</a><a href="../arts/">Installations</a><a href="../zx-spectrum/" aria-current="location">ZX Spectrum</a><a href="../teletext/">Teletext</a><a href="../articles/">Articles</a><a href="../voltagemediation/">Research</a></div></div></div>
 
 <main id="top"><div class="opening"><div><div class="stripe"></div><p class="stamp">ZX SPECTRUM 48K · 2023–2027</p><h1>Othello Pro</h1><p class="lede">A development diary in 38 builds</p><p>I started with a yellow square. You could move it about and, if you pressed 0, it went cyan for a bit.</p><p>Four years later I’d taught the Spectrum to play Othello.</p><a class="play" href="https://uglifruit.itch.io/zxspectrumothellopro">Get Othello Pro on itch.io ↗</a></div><figure><a href="1.webp"><img src="1.webp" alt="Othello Pro plus nOthello · 2027 loading screen" width="775" height="616" loading="eager"></a><figcaption>Othello Pro plus nOthello · 2027 loading screen</figcaption></figure></div>
-<div class="jump" aria-label="Diary chapters"><a href="#build-1">First pixels</a><a href="#build-7">First opponent</a><a href="#choice">Skill levels</a><a href="#thinking">Look-ahead</a><a href="#puppet">Testing</a><a href="#build-25">Replay</a><a href="#build-38">nOthello</a><a href="#detours">Other games</a><a href="#return">Bug fixes</a><a href="#release">2027 release</a></div><article class="story">
+<div class="jump" aria-label="Diary chapters"><a href="#build-1">First pixels</a><a href="#build-7">First opponent</a><a href="#choice">Skill levels</a><a href="#thinking">Look-ahead</a><a href="#puppet">Testing</a><a href="#build-25">Replay</a><a href="#may">Menu and controls</a><a href="#stable">Build 37</a><a href="#build-38">nOthello</a><a href="#detours">Other games</a><a href="#revisit">2024</a><a href="#return">Bug fixes</a><a href="#testing">Weightings</a><a href="#release">2027 release</a></div><article class="story">
 <p>A year of playing and reviewing (crap) ZX Spectrum games for the C.S.S.C.G.C. had just come to an end. I wrote the final blog for it on 30/12/2022, and had been itching to actually do some Spectrum programming of my own, but really hadn’t had the time.</p>
 <p class="stamp" id="build-1">BUILD 01 / 02 Jan 2023 · 23:19</p><h3>From small acorns (not Acorn computers, obviously)</h3>
 <p>On 2 January I sat down and made the first inroads into what I didn’t know would take four years to complete. Build one – draw an 8×8 set of asterisks and colour it in from a hand-made board state.</p>
@@ -169,34 +169,64 @@ LD (SKILLLEVELS),BC   ; restore the original skill level</code></pre>
 <div class="photos"><figure><a href="clip9.gif"><img src="clip9.gif" alt="April 2023 · Setting up the playable version in BASIC" width="640" height="480" loading="lazy"></a><figcaption>April 2023 · Setting up the playable version in BASIC</figcaption></figure></div>
 <h2 id="may">Getting back into the game</h2>
 <p class="stamp" id="build-26">BUILD 26 / 01 May 2023 · 20:15</p><h3>The replay question</h3>
-<p>The program now asks whether to replay the game. A source note marks the winner indicator as fixed in this build.</p>
-<p class="stamp" id="build-27">BUILD 27 / 02 May 2023 · 17:17</p><h3>Black starts under human control</h3>
-<p>The main-file change is a single default setting. Black switches from computer to human control.</p>
+<p>The program now asks the user whether to ‘replay’ the game. A source note marks the winner indicator as fixed in this build.</p>
+<p class="stamp" id="build-27">BUILD 27 / 02 May 2023 · 17:17</p><h3>Black goes first</h3>
+<p>And the default is for Black to be human and White to be CPU-controlled.</p>
 <p class="stamp" id="build-28">BUILD 28 / 07 May 2023 · 23:44</p><h3>Making the easy levels easier</h3>
-<p>SETUPBOARDBIAS copies the square values into the players’ tables. FLATTENTHEBIAS lets the game remove positional preferences for a less experienced opponent.</p>
-<p class="stamp" id="build-29">BUILD 29 / 09 May 2023 · 12:08</p><h3>Tidying the end of a game</h3>
-<p>One route to the end of the game now pops a saved register pair off the stack. REPLAY.asm has the same save time.</p>
+<p>I took feedback from play-testers! The easiest levels could be easier. This I implemented by removing the board positional weighting. Silly CPU doesn’t know the corners and edges are valuable!</p>
+<p class="stamp" id="build-29">BUILD 29 / 09 May 2023 · 12:08</p><h3>Stack Attack</h3>
+<p>Spotted a problem with the ‘stack’ – which I was pushing to but forgetting to pop from – potentially causing a crash after playing about 5,000 games back to back.</p>
 <p class="stamp" id="build-30">BUILD 30 / 09 May 2023 · 20:18</p><h3>Remembering the settings</h3>
-<p>The game keeps the selected control method and handicap in named variables. SETCONTROLMETHOD applies the choice.</p>
-<p class="stamp" id="build-31">BUILD 31 / 09 May 2023 · 20:36</p><h3>Clearing out a test</h3>
-<p>The main file loses a commented-out border-colour test. A tape called Othello Build 10th May.tap follows on 10 May at 17:58.</p>
-<p class="stamp" id="build-32">BUILD 32 / 17 May 2023 · 20:14</p><h3>Back to the menu</h3>
-<p>A common waiting routine handles a key or joystick input. REVERSIRESTART gives the game a route back to the menu after play.</p>
-<p class="stamp" id="build-33">BUILD 33 / 25 May 2023 · 21:40</p><h3>Where I left the cursor</h3>
-<p>The one-player game saves the human player’s cursor position while the computer takes its turn.</p>
-<p class="stamp" id="build-34">BUILD 34 / 25 May 2023 · 21:40</p><h3>Another assembled copy</h3>
-<p>The main source matches Build 33 and carries the same timestamp. A separate tape in the Build 34 folder is dated 26 May at 12:25.</p>
-<p class="stamp" id="build-35">BUILD 35 / 27 May 2023 · 13:31</p><h3>Quitting a game</h3>
-<p>On a human turn the program saves the undo state and checks the keyboard for a quit command.</p>
-<p class="stamp" id="build-36">BUILD 36 / 28 May 2023 · 19:13</p><h3>Corners from the outset</h3>
-<p>The code checks each corner of a handicapped starting position and adjusts the surrounding weights before the first move.</p>
+<p>Boring housekeeping with Handicap and Control Method becoming proper variables. And then some artistic inspiration as I drew actual factual icons for the now configurable menu.</p>
+<p><kbd>5</kbd> cycled through the control methods, and <kbd>8</kbd> cycled through the handicap options.</p>
+<p>Arguably it’s not the most inspiring menu, but it’s getting there.</p>
+<p class="stamp" id="build-31">BUILD 31 / 09 May 2023 · 20:36</p><h3>Testing</h3>
+<p>Did some builds to check on how processor-intensive the routines were – and was contemplating adding some in-game music (I think) – but I don’t know why I thought this might be a good idea. Bleepy renditions of classical music would probably not improve my game.</p>
+<h2 id="nearly">Nearing a complete game</h2>
+<p class="stamp" id="build-32">BUILD 32 / 17 May 2023 · 20:14</p><h3>Back to the top</h3>
+<p>I finally added a return to the start after the end of a game. Up to this point each game had ended with resetting the emulator and reloading. I think you’re probably into art-game territory if it’s one-go then reset at the plug. This was supposed to be Othello, not Deus Ex Machina!</p>
+<p class="stamp" id="build-33">BUILD 33 / 25 May 2023 · 21:40</p><h3>A cursory annoyance</h3>
+<p>A quality-of-life improvement that was quite fiddly to implement. If playing a two-player game the cursor starting in opposite corners made sense as it was a nice reminder whose go it was – but in a one-player game having the cursor handed back to you for your next go in a different place to where you placed your counter was annoying. This was exacerbated by the fact that the computer took less than a second to make its move – had it been a gargantuan ZX Reversi style wait, it wouldn't have mattered.</p>
+<p>This needed lots of annoying considerations about when the player handed off to the computer, then took over – where was the cursor to be then, etc.</p>
+<p>All because I had feedback from a playtester who didn’t like the cursor always starting from the same place. Bloody playtesters.</p>
+<p class="stamp" id="build-34">BUILD 34 / 25 May 2023 · 21:40</p><h3>Built a version to send back to that playtester</h3>
+<p>Take that, <s>Michael</s> unnamed playtester!</p>
+<p class="stamp">Menu source · 26 May 2023 · 12:24</p><p>I also added a scroller to the menu. Because I could. This was somewhat to see if I could get my proportional printing routine (one of the only things I’d previously created and reused in Othello) to work in a scroller. Normally scrolling involved printing a letter on the right hand side, scrolling 8 pixels, and then printing another letter. But of course that’s more complex when the letters are different widths.</p>
+<p>My scroller began with “OTHELLO PRO ©Cronosoft 2023. Use the numbers [1]-[4] to choose whether the BLACK or WHITE players are Human or Computer controlled…”</p>
+<p>I’d approached Simon at Cronosoft about whether it was worth releasing – he said yes – albeit there’s not much appetite for Othello games. Though he liked all the custom fonts and presentation.</p>
+<p>This scroller contained the clanger of a typo “Keyboard/Josytsick contol method” which was still there in December 2026.</p>
+<p class="stamp" id="build-35">BUILD 35 / 27 May 2023 · 13:31</p><h3>Quitting is for quitters</h3>
+<p>Z and X are great keys to read together on the ZX Spectrum. They’re read from the same port ($FEFE, nerds) and adjacent, so this piece of assembly is quite elegant.</p>
+<pre style="white-space:pre-wrap"><code>LD  BC,$FEFE
+IN  A,(C) ; read the port
+AND  %00000110 ; mask out the other keys
+JR  Z,BOTHPRESSED ; if it’s zero, they’re both being pressed</code></pre>
+<p>I decided to use Z+X together as my Quit-back-to-menu key combo because of this, and ‘cos of it being ZX Spectrum... yeah boi!</p>
+<p class="stamp" id="build-36">BUILD 36 / 28 May 2023 · 19:13</p><h3>A different corner</h3>
+<p>In a handicapped game the corners might have already gone, so this changes the weighting of the board accordingly.</p>
 <h2 id="stable">Build 37 in action</h2>
-<p class="stamp" id="build-37">BUILD 37 / 28 May 2023 · 19:39</p><h3>The stable build</h3>
-<p>The final entry in the exemplar table changes from 0 to 6, restoring the fourth corner’s missing weight. The diagnostic display can inspect a player’s weighting table. This is the version I came back to in 2026.</p>
-<div class="photos"><figure><a href="clip5.gif"><img src="clip5.gif" alt="Build 37 · Scrolling menu" width="640" height="480" loading="lazy"></a><figcaption>Build 37 · Scrolling menu</figcaption></figure><figure><a href="clip4.gif"><img src="clip4.gif" alt="Rules and keys" width="640" height="480" loading="lazy"></a><figcaption>Rules and keys</figcaption></figure><figure><a href="clip2.gif"><img src="clip2.gif" alt="Controls and opening moves" width="640" height="480" loading="lazy"></a><figcaption>Controls and opening moves</figcaption></figure><figure><a href="clip3.gif"><img src="clip3.gif" alt="Menu and replay" width="640" height="480" loading="lazy"></a><figcaption>Menu and replay</figcaption></figure></div>
+<p class="stamp" id="build-37">BUILD 37 / 28 May 2023 · 19:39</p><h3>A stable build</h3>
+<p>I sorted a bug with a restored corner’s missing weight, and pushed on to create a fully functioning ‘game’.</p>
+<p>The menu works, the instructions work, and this was something I could share with people with some degree of pride. Those early playtesters now got a better (or at least slicker) version to play with.</p>
+<div class="photos">
+<figure><a href="clip5.gif"><img src="clip5.gif" alt="Build 37 · Scrolling menu" width="640" height="480" loading="lazy"></a><figcaption>Othello Build 37 · Scrolling menu • 130 frames</figcaption></figure>
+<figure><a href="clip4.gif"><img src="clip4.gif" alt="Rules and keys" width="640" height="480" loading="lazy"></a><figcaption>Othello Build 37 · Rules and keys • 63 frames</figcaption></figure>
+</div>
+<h3>First moves, and a game replayed</h3>
+<div class="photos">
+<figure><a href="clip2.gif"><img src="clip2.gif" alt="Controls and opening moves" width="640" height="480" loading="lazy"></a><figcaption>Othello Build 37 · Controls and first four moves • 155 frames</figcaption></figure>
+<figure><a href="clip3.gif"><img src="clip3.gif" alt="Menu and replay" width="640" height="480" loading="lazy"></a><figcaption>Othello Build 37 · Menu and replay • 181 frames</figcaption></figure>
+</div>
+<h2 id="trying">Trying to lose</h2>
 <p class="stamp" id="build-38">BUILD 38 / 18 Jun 2023 · 20:58</p><h3>Nothello</h3>
-<p>The aim is to finish with fewer counters. NOTHELLOFLAG and a temporary table appear in an experiment that reverses the order of the scored moves.</p>
-<div class="photos"><figure><a href="clip6.gif"><img src="clip6.gif" alt="Build 38 · The beginnings of nOthello" width="1296" height="562" loading="lazy"></a><figcaption>Build 38 · The beginnings of nOthello</figcaption></figure></div>
+<p>I decided that playing against different characters was not where I wanted to take the game – although a ‘career’ of having to beat progressively more skilled opponents seemed relatively easy to add. I could even put their face on the left of the board, I thought [wildly overestimating my skills as a pixel artist].</p>
+<p>Instead I decided to try an altered rule set – where you had to play legal moves, but wanted to end up with fewer counters than your opponent.</p>
+<p>I decided to revisit the diagnostic code that showed the thinking, and reverse the bubble sort. Which worked – but needed me to remove completely invalid moves from the bubble sort. I wanted the computer to play a move that scored badly, not make a move that wasn’t valid!</p>
+<p>In showing the diagnostic things, I realised I’d made a mistake around corner weighting … and this was going to be in the ‘normal’ build as well as the Nothello build, so I tried to track it down. And broke things. And tried to fix those, and continued to break things.</p>
+<p>I knew that Nothello had shown me a potential flaw in Othello, and I couldn’t face hacking my way through the slick, and fully functioning, previous build I had made to track it down. To THEN have to start again on Nothello with its new logic. So I did other things...</p>
+<div class="photos">
+<figure><a href="clip6.gif"><img src="clip6.gif" alt="Build 38 · The beginnings of nOthello" width="1296" height="562" loading="lazy"></a><figcaption>Othello Build 38 · The beginnings of Nothello • 43 frames</figcaption></figure>
+</div>
 <h2 id="detours">What I did instead of finishing Othello</h2>
 <p>Looking at my Othello diary, you’d think I’d given the Spectrum the rest of 2023 off. I’d hosted the Crap Game Competition in 2022. This meant in 2023 I could <em>enter</em> it again. I put a lot of effort into these games, and nearly all of them distracted me from Othello. The dates here are when the reviews appeared. Some of the actual work on the games went on well before that.</p>
 <p class="stamp">CSSCGC 2023 / Review published 15 July 2023</p><h3>The Curious Consequence Of Negative Co-ordinate Space</h3>
@@ -214,12 +244,26 @@ LD (SKILLLEVELS),BC   ; restore the original skill level</code></pre>
 <p class="stamp">CSSCGC 2023 / Review published 8 December 2023</p><h3>Overis</h3>
 <p>The Spectrum’s <code>OVER</code> command is a funny beast – XORing to the screen. This game moved chunky blocks to make them disappear à la Tetris. Five levels, two keys, no user-defined graphics and every chance of finishing with a negative score.</p>
 <p><a href="https://csscgc23.blogspot.com/2023/12/overis-andy-jenkinson.html">Read the competition review ↗</a></p>
+
 <h2 id="revisit">Back to Othello</h2>
 <p class="stamp">10 Dec 2024 · 17:03–17:06</p><h3>A brief return to Build 37</h3>
-<p>The menu source and Othello-Build37.tap both carry a 17:03 timestamp. The scroller says 2024. Three minutes later there’s a separate archive of the assembly source.</p>
-<h2 id="return">Back to Build 37</h2>
-<p>I came back to the game with Claude’s help. I used Build 37 as the starting point for src and reimplemented the Nothello ideas I’d started in Build 38.</p>
-<p class="stamp">19 Dec 2026 · 21:49:38–21:49:43</p><h3>Starting again from a known build</h3>
+
+<p>I tried again with the previous build (the pre-Nothello build), and couldn’t remember where the corner problem was – and what triggered it. So I got frustrated, and played some games of Othello, and the computer probably beat me.</p>
+<p>I updated the scroller – removing this from the previous distributed version.</p>
+<p>“Thanks to playtesters: Andy, Mike, Doug, Steve, Joe, Sean, Howard, Otis etc. and to Sarah who puts up with my Spectrum programming.”</p>
+<p>And I put Othello away, and had some other life for a bit.</p>
+<h2 id="return">Back with a.i. little help from my friends</h2>
+<p>I came back to the game with Claude’s help. In December 2026. The game had bugged me over the intervening time, sitting there so close to complete. I’d occasionally have a game.</p>
+<p>My job (in education) transitioned to me teaching teachers about A.I., ethical use, cognitive decline, and how A.I. might actually be useful. I got sent on a Claude Code training day for using A.I. as a coding assistant. And I saw my programming friends lose their jobs to A.I.</p>
+<p>I decided to let Claude Code loose on my source code and try to find the bug that’d been haunting me.</p>
+<p>It took about a minute.</p>
+<p>And found a couple of other bugs/edge cases.</p>
+<p>In a specific case, the bubble sort could leave playable squares unselectable. The best move always came out on top, which helped the fault escape my notice.</p>
+<p>The top-right and bottom-left corner adjustments were swapped at one point, thanks to having confused myself with non-standard X-Y coordinate use.</p>
+<p>It spotted that HINT switched both players to maximum skill and returned before restoring their settings. Thus asking for help could make the opponent harder to beat.</p>
+<p>The stack also leaked two bytes per human move and two per replay (so a potential crash after many, many games).</p>
+<p>And spotted my typos in the scroller.</p>
+<details><summary>19 December 2026 · The fixes in the Git history</summary><p class="stamp">19 Dec 2026 · 21:49:38–21:49:43</p><h3>Starting again from a known build</h3>
 <p>The numbered builds went into Git. Five seconds later the working copy started from Build 37.</p>
 <p class="stamp">19 Dec 2026 · 21:54:09</p><h3>The missing legal moves</h3>
 <p>The bubble sort could leave playable squares beyond the first zero. The best move still came out on top, which helped the fault escape notice.</p>
@@ -233,9 +277,13 @@ LD (SKILLLEVELS),BC   ; restore the original skill level</code></pre>
 <p>Fixes covered a stale square after pressing C, incomplete undo and RAM restoration, a move count out by one and a repeated keypress at the replay prompt.</p>
 <p class="stamp">19 Dec 2026 · 22:17:56</p><h3>Instructions</h3>
 <p>The instructions clarify that undo is unavailable during replay. The scroller now says 2027.</p>
+</details>
 <h2 id="testing">The Spectrum plays for itself</h2>
-<p class="stamp">19 Dec 2026 · 22:48:19</p><h3>Automating my old job</h3>
-<p>The test harness runs the actual Z80 move routines in an emulator. I can now pit them against other opponents without typing every move into a second window.</p>
+<p class="stamp">19 Dec 2026 · 22:48:19</p><h3>Automating my old job as a meat puppet</h3>
+<p>Claude suggested my weighting table might be improved. This was quite likely as I’d pulled it out of thin air and tweaked depending on how it did against other Othello games rather than an almanac of Othello strategy.</p>
+<p>It played about 3,500 games of Othello against itself using my table and several others to see which board weightings did best (using the game logic that my Othello game used). I moved to the – actually surprisingly similar – weighting table that came out best.</p>
+<p>It also suggested that corners – once taken – affect the weighting for the diagonally adjacent square too. This was an oversight on my part. I’d just changed the weighting for the edge pieces adjacent to the taken corner. So this was quickly implemented.</p>
+<details><summary>19–20 December 2026 · How Table K performed</summary><p>The test harness runs the actual Z80 move routines in an emulator. I can now pit them against other opponents without typing every move into a second window.</p>
 <p class="stamp">19 Dec 2026 · 23:15:38–23:43:12</p><h3>A baseline and a way to experiment</h3>
 <p>At 23:15:38 the results for Build 37 and the corrected code were recorded. At 23:43:12 tune.js made it possible to try competing weighting tables.</p>
 <p class="stamp">20 Dec 2026 · 00:11:02–00:23:45</p><h3>What changes when a corner goes?</h3>
@@ -243,8 +291,14 @@ LD (SKILLLEVELS),BC   ; restore the original skill level</code></pre>
 <p class="stamp">20 Dec 2026 · 00:27:26</p><h3>Table K for levels 6–8</h3>
 <p>My original table gave corners 6 and the centre 3. Table K gives them 40 and 11. Once a corner goes, the two neighbouring edge squares rise from 0 to 15 and the diagonal from 0 to 9.</p>
 <p>At level 8 the old table scored 34½ points from 120 games (28.8%). Table K scored 113 from 240 (47.1%). These were tests against three software opponents, with half a point for a draw.</p>
+</details>
 <h2 id="losing">Nothello revisited</h2>
-<div class="photos"><figure><a href="clip10.gif"><img src="clip10.gif" alt="nOthello · Fewest counters wins" width="640" height="480" loading="lazy"></a><figcaption>nOthello · Fewest counters wins</figcaption></figure></div>
+<p class="stamp">27 Dec 2026</p><h3>A finished version</h3>
+<p>Using Claude’s help, I reimplemented my Nothello game logic changes – and added it as a menu option, finally putting to bed four years of my life.</p>
+<p>I’m not sure it was worth the aggro, but here it is.</p>
+<div class="photos">
+<figure><a href="clip10.gif"><img src="clip10.gif" alt="nOthello · Fewest counters wins" width="640" height="480" loading="lazy"></a><figcaption>Othello Pro · Current Nothello • 182 frames</figcaption></figure>
+</div>
 <h2 id="release">Othello Pro plus nOthello</h2><p class="stamp">2027 · ZX Spectrum 48K</p><p>There’s the yellow square again. And in the four characters I left myself down either side of the board I’ve managed to squeeze in the scores, the move list and a question about watching the whole thing all over again.</p>
 <div class="photos"><figure><a href="2.webp"><img src="2.webp" alt="Setting up Black against a level 6 Spectrum" width="751" height="602" loading="lazy"></a><figcaption>Setting up Black against a level 6 Spectrum</figcaption></figure><figure><a href="3.webp"><img src="3.webp" alt="Black leads 8–6. The yellow cursor survives." width="748" height="593" loading="lazy"></a><figcaption>Black leads 8–6. The yellow cursor survives.</figcaption></figure><figure><a href="4.webp"><img src="4.webp" alt="39–25. Watch the replay?" width="742" height="587" loading="lazy"></a><figcaption>39–25. Watch the replay?</figcaption></figure><figure><a href="5.webp"><img src="5.webp" alt="The rules, including how to win nOthello" width="708" height="576" loading="lazy"></a><figcaption>The rules, including how to win nOthello</figcaption></figure></div>
 <a class="play" href="https://uglifruit.itch.io/zxspectrumothellopro">Get Othello Pro on itch.io ↗</a><p><a href="#top">Back to the beginning ↑</a></p><small>All development diary entries are potentially misremembered, and probably included lots and lots of me swearing at the computer</small></article></main><footer>Andy Jenkinson · <a href="../andy/#contact">Contact</a> · <a href="https://github.com/uglifruit">GitHub</a></footer>
